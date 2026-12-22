@@ -1,8 +1,8 @@
 # GX-85
 
-A Lattice ECP5 FPGA development board with DDR3L memory, Gigabit Ethernet, high-speed USB and three SYZYGY expansion ports, as a KiCad 10 project.
+A Lattice ECP5 FPGA development board with DDR3L memory, Gigabit Ethernet, high-speed USB and three SYZYGY expansion ports, as a KiCad 10 project with fabrication data.
 
-**GX-85 is a derivative of [ButterStick r1.0a](https://github.com/butterstick-fpga/butterstick-hardware) by Greg Davill (GsD).** The circuit and the layout are the upstream design. This repository ports the project to the KiCad 10 file format and repackages it as one self-standing project. [CHANGES.md](CHANGES.md) lists every modification. It is published under the same licence as the original, the CERN Open Hardware Licence v1.2.
+**GX-85 is a derivative of [ButterStick r1.0a](https://github.com/butterstick-fpga/butterstick-hardware) by Greg Davill (GsD).** The circuit and the layout are the upstream design. This repository ports the project to the KiCad 10 file format, cleans the board up for fabrication, and adds the fabrication and assembly files. [CHANGES.md](CHANGES.md) lists every modification. It is published under the same licence as the original, the CERN Open Hardware Licence v1.2.
 
 This project is not affiliated with or endorsed by the original author. The upstream board is OSHWA certified (AU000016). That certification belongs to the original and does not extend to this derivative.
 
@@ -11,7 +11,7 @@ This project is not affiliated with or endorsed by the original author. The upst
 | | |
 |---|---|
 | FPGA | Lattice ECP5 LFE5UM5G-85F in caBGA-381 |
-| Memory | 2 x DDR3L, 16 bit (MT41K64M16TW-107 in the schematic) |
+| Memory | 2 x DDR3L, 16 bit (MT41K64M16TW-107) |
 | Flash | W25Q128JV, 128 Mbit QSPI |
 | Ethernet | KSZ9031 Gigabit PHY on RGMII, RJ45 jack with magnetics |
 | USB | USB3343 high-speed PHY on ULPI, USB-C receptacle |
@@ -20,7 +20,7 @@ This project is not affiliated with or endorsed by the original author. The upst
 | Clocks | 30 MHz and 25 MHz oscillators |
 | User I/O | 7 RGB LEDs, 2 push buttons, JTAG header |
 | Power | USB-C and a 2-pin external power header; TPS2121 power mux, LM74700 ideal-diode controller, 8 x TLV62569 buck converters, 2 x TLV75801 LDOs |
-| PCB | 80 mm x 49 mm, 8 copper layers, 1.6 mm |
+| PCB | 80 mm x 49 mm, 8 copper layers, 1.6 mm, 0.2 mm vias filled and capped (via in pad), ENIG |
 | Design size | 342 components, 349 nets, 18 schematic sheets in 16 files |
 
 See the upstream repository for the build variants, photos and the history of the design.
@@ -31,9 +31,10 @@ See the upstream repository for the build variants, photos and the history of th
 |---|---|
 | `gx85.kicad_pro` | Project settings: ERC and DRC severities, board minimums, default net class, bus aliases |
 | `gx85.kicad_sch` | Root schematic. The other `*.kicad_sch` files are its sub-sheets |
-| `gx85.kicad_pcb` | The board, fully routed |
-| `gx85.kicad_dru` | Custom design rules: fabrication limits assumed for an 8-layer, 1 oz process |
-| `CHANGES.md` | What was changed from the upstream files, and how the conversion was checked |
+| `gx85.kicad_pcb` | The board, fully routed, zones filled |
+| `gx85.kicad_dru` | Two custom design rules |
+| `fab/` | Fabrication and assembly data: Gerber and drill files, BOM, placement files, and the [fabrication notes](fab/README.md) |
+| `CHANGES.md` | What was changed from the upstream files, and how the changes were checked |
 | `LICENSE` | CERN Open Hardware Licence v1.2 |
 
 Sheet hierarchy:
@@ -65,17 +66,26 @@ Open `gx85.kicad_pro` with KiCad 10.0 or newer.
 
 All symbols and footprints are embedded in the schematic and board files, so the project opens and can be edited without extra libraries. The part libraries that the upstream project links to ([gsd-kicad-libs](https://github.com/gregdavill/gsd-kicad-libs) and [pretty-kicad-libs](https://github.com/esden/pretty-kicad-libs)) are not bundled. Until you add them, KiCad reports library-link warnings in ERC and DRC.
 
-## Check status
+## Fabrication status
 
-Run with KiCad 10.0.6 on 2026-12-22, using the project file and rule file in this repository.
+The board passes the design rule check with no errors, and its fabrication data was compared, file by file, with the data the original boards were built from. **No board has been manufactured from this exact file set.**
 
-**Netlist.** 342 components, 349 nets. The netlist is identical to the one KiCad 10 produces from the unmodified upstream files: same references, values, footprints, net names and net members.
+Run with KiCad 10.0.6 on 2026-12-22, using the project file and rule file in this repository, with the zones refilled.
 
-**Board against schematic.** 0 unconnected items and no net conflicts. The parity check lists 28 items, none of them electrical: 14 for artwork footprints (logos) that have no schematic symbol or share the placeholder reference `G***`, and 14 footprints whose Datasheet field is empty on the board.
+**DRC.** 0 errors, 0 unconnected items, 78 warnings.
+
+| Count | Warning |
+|---|---|
+| 56 | Courtyards overlap. The parts are placed closer than their library courtyards, as on the original board |
+| 20 | Footprint library links (the upstream part libraries are not installed) |
+| 1 | A copper web 0.013 mm wide between two via clearance holes on layer 5, at (165.05, 105.18). The production data of the original board has the same web |
+| 1 | Legend clearance: the `+` label overlaps the outline of J1 |
+
+**Board against schematic.** The parity check reports no differences.
 
 **ERC.** 0 errors, 321 warnings.
 
-| Count | Finding |
+| Count | Warning |
 |---|---|
 | 290 | Library links: symbol or footprint library not found, or symbol differs from the installed library |
 | 17 | Power input pin not driven by a power output pin |
@@ -83,27 +93,15 @@ Run with KiCad 10.0.6 on 2026-12-22, using the project file and rule file in thi
 | 3 | Net joined to a bus it is not a member of (LED cathode nets on IO-LEDS) |
 | 1 | Two names on one net (`ODT` and `DRAM_ODT`) |
 
-**DRC.** 41 errors, 94 warnings.
+**Netlist.** 342 components, 349 nets. The nets and components are identical to those KiCad 10 produces from the unmodified upstream files.
 
-| Count | Severity | Finding |
-|---|---|---|
-| 24 | error | Solder jumpers JP1 to JP3: clearance (10), solder mask bridge (12), shorted nets (2). These are normally-closed jumpers, and the copper bridge between the pads is intended |
-| 12 | error | Via connected on one layer only, or not connected |
-| 4 | error | Inner-layer zones 0.10 to 0.15 mm from a board-edge arc. `gx85.kicad_dru` asks for 0.2 mm |
-| 1 | error | Track stub of 0.025 mm with an unconnected end |
-| 56 | warning | Courtyards overlap |
-| 20 | warning | Footprint library links |
-| 16 | warning | Copper connection narrower than the minimum |
-| 1 | warning | Copper sliver |
-| 1 | warning | Silkscreen overlap |
+**Fabrication data.** The files in `fab/` were compared with the Gerber, drill, BOM and placement files of the upstream r1.0a production run. Outline, legend, solder mask, paste, slots and non-plated holes match. The copper differs only where this project changed it on purpose: twelve unconnected vias removed, plane copper pulled back to 0.2 mm from the board edge and 0.15 mm from non-plated holes, and the planes refilled by KiCad 10. [fab/README.md](fab/README.md) has the full comparison and the requirements for the fabricator.
 
-The layout has not been changed to clear these findings. They are listed so that nobody has to rediscover them.
+## Before you order
 
-## Before you build one
-
-The board artwork is unchanged from upstream, so the silkscreen still carries the upstream name and logos. If you manufacture this derivative, replace them with your own marking so that the boards are not taken for original ButterStick hardware.
-
-The limits in `gx85.kicad_dru` are assumptions, not a fabricator's data. Check them against the capabilities of the manufacturer you use.
+- **The vias must be filled and capped.** The layout has 0.2 mm vias inside component pads, including pads of the FPGA. The fabrication notes say so; make sure your fabricator quotes for it.
+- **The impedance needs the fabricator's confirmation.** The 100 ohm pair geometry is that of the upstream production stackup. Ask the fabricator to confirm it on theirs.
+- **The legend carries the upstream name and logos**, as on the original board. If you distribute boards made from this derivative, add your own marking so that they are not taken for original ButterStick hardware.
 
 ## Licence
 

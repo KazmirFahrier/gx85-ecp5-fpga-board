@@ -22401,7 +22401,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "58de656a-e616-4831-ad9b-6d14010f2859")
 		(property "Reference" "R46"
 			(at 43.688 90.2716 0)
@@ -22745,7 +22745,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "63afcaef-e3bd-4ac9-bd58-f12fdb7c5408")
 		(property "Reference" "R49"
 			(at 47.498 105.5116 0)
@@ -24708,7 +24708,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6f3e432f-b30f-442c-af31-36c6c34715e9")
 		(property "Reference" "R50"
 			(at 51.308 90.2716 0)
@@ -25496,6 +25496,17 @@
 				)
 			)
 		)
+		(property "PN" "CC0603MRX5R5BB226"
+			(at 119.38 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fa41102b-8163-4b6e-a5da-850b9aac1839")
 		)
@@ -25800,6 +25811,17 @@
 			)
 		)
 		(property "Mfg" "Yageo"
+			(at 119.38 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CC0603MRX5R5BB226"
 			(at 119.38 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -30979,6 +31001,17 @@
 				)
 			)
 		)
+		(property "PN" "CC0603MRX5R5BB226"
+			(at 240.03 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d47cd15e-87a5-4fca-ba12-29ea14d72c4e")
 		)
@@ -31512,6 +31545,17 @@
 			)
 		)
 		(property "Mfg" "Yageo"
+			(at 240.03 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "CC0603MRX5R5BB226"
 			(at 240.03 27.94 0)
 			(hide yes)
 			(show_name no)

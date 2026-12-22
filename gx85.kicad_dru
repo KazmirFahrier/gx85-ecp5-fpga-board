@@ -1,22 +1,11 @@
 (version 1)
-# GX-85 fabrication rule deck: limits assumed for an eight-layer, 1 oz copper process (in addition to the board minimums in gx85.kicad_pro).
-# The board minimums are also rules here (one rule per constraint, no condition), so they hold whatever a board file declares.
-# Copper clearance >= 0.0889 mm (3.5 mil).
-(rule "board_min_clearance" (constraint clearance (min 0.0889mm)))
-# Track width >= 0.0889 mm (3.5 mil).
-(rule "board_min_track_width" (constraint track_width (min 0.0889mm)))
-# Copper connection width >= 0.0889 mm.
-(rule "board_min_connection_width" (constraint connection_width (min 0.0889mm)))
-# Via diameter >= 0.4 mm.
-(rule "board_min_via_diameter" (constraint via_diameter (min 0.4mm)))
-# Plated holes: drill >= 0.2 mm (finished board 1.6 mm, aspect ratio 8:1). Only 0.2 mm-drill vias are resin-filled, capped and plated over and may sit in pads; larger drills are not filled.
-(rule "fab_min_drill" (constraint hole_size (min 0.2mm)))
-# Annular ring >= 0.1 mm on vias and plated holes (0.2 mm drill in a 0.4 mm pad).
-(rule "fab_via_ring" (constraint annular_width (min 0.1mm)))
-# Hole to hole (drilled edges) >= 0.25 mm.
-(rule "fab_hole_to_hole" (constraint hole_to_hole (min 0.25mm)))
-# Copper to board edge >= 0.2 mm.
-(rule "fab_edge" (constraint edge_clearance (min 0.2mm)))
+# GX-85 design rules that the board setup in gx85.kicad_pro cannot express.
+# The board minimums (clearance, track width, via size, drill, hole spacing, copper to edge) are set in the project file.
+# They are deliberately not repeated here as rules: an unconditional clearance rule would take priority over the
+# clearances set on the zones, which are larger than the minimum (0.1 to 0.15 mm on the planes).
 
-# Through vias only (the process has no blind, buried or micro vias).
+# Annular ring of at least 0.1 mm on every plated hole, pads included (the board setup covers vias only).
+(rule "fab_annular_ring" (constraint annular_width (min 0.1mm)))
+
+# Through vias only: no blind, buried or micro vias.
 (rule "fab_through_only" (constraint disallow micro_via buried_via))

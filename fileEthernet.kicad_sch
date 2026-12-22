@@ -6344,7 +6344,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "099de963-cc1c-4e66-b0ab-2cfb02e33463")
 		(property "Reference" "R24"
 			(at 97.79 106.68 0)
@@ -7288,7 +7288,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "3390263f-de30-4460-9a1b-01378e168645")
 		(property "Reference" "R20"
 			(at 97.79 96.52 0)
@@ -7838,7 +7838,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "4fea00aa-2c95-409a-bcbe-650eabab7694")
 		(property "Reference" "R10"
 			(at 69.85 101.6 0)
@@ -8311,7 +8311,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "531113cc-cb9d-42c8-b3e1-1a52f96161e4")
 		(property "Reference" "R25"
 			(at 97.79 109.22 0)
@@ -9082,7 +9082,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6af72763-e734-4e25-9d6d-6de29ee98220")
 		(property "Reference" "R21"
 			(at 97.79 99.06 0)
@@ -10345,7 +10345,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "9a24d98b-b596-4cb1-a79d-304ff7b37f06")
 		(property "Reference" "R11"
 			(at 69.85 104.14 0)
@@ -10872,7 +10872,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "a66bcdfc-e300-4b09-aa1d-fbbeafa272fd")
 		(property "Reference" "R27"
 			(at 97.79 118.11 0)
@@ -11306,7 +11306,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b1f5f79e-ca3a-4071-ba98-a2dedf4b672a")
 		(property "Reference" "R26"
 			(at 97.79 115.57 0)
@@ -12640,7 +12640,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "dbae593b-53f4-49bb-850f-a3625eb8b594")
 		(property "Reference" "R29"
 			(at 97.79 123.19 0)
@@ -12857,7 +12857,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "de88c629-dd6c-4f17-a70d-17c2643db7ac")
 		(property "Reference" "R28"
 			(at 97.79 120.65 0)
