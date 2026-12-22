@@ -9,3 +9,8 @@
 
 # Through vias only: no blind, buried or micro vias.
 (rule "fab_through_only" (constraint disallow micro_via buried_via))
+
+# Non-plated holes: copper stays 0.2 mm clear of the hole wall, zone fills 0.25 mm.
+# These holes are drilled or tented separately from the plated ones and need the wider margin.
+(rule "fab_npth_clearance" (condition "A.Pad_Type == 'NPTH, mechanical'") (constraint hole_clearance (min 0.2mm)))
+(rule "fab_npth_fill_clearance" (condition "A.Pad_Type == 'NPTH, mechanical' && B.Type == 'Zone'") (constraint hole_clearance (min 0.25mm)))

@@ -32,8 +32,8 @@ See the upstream repository for the build variants, photos and the history of th
 | `gx85.kicad_pro` | Project settings: ERC and DRC severities, board minimums, default net class, bus aliases |
 | `gx85.kicad_sch` | Root schematic. The other `*.kicad_sch` files are its sub-sheets |
 | `gx85.kicad_pcb` | The board, fully routed, zones filled |
-| `gx85.kicad_dru` | Two custom design rules |
-| `fab/` | Fabrication and assembly data: Gerber and drill files, BOM, placement files, and the [fabrication notes](fab/README.md) |
+| `gx85.kicad_dru` | Four custom design rules |
+| `fab/` | Fabrication and assembly data, ready to send: two archives, their contents unpacked, and a [description](fab/README.md) |
 | `CHANGES.md` | What was changed from the upstream files, and how the changes were checked |
 | `LICENSE` | CERN Open Hardware Licence v1.2 |
 
@@ -68,17 +68,18 @@ All symbols and footprints are embedded in the schematic and board files, so the
 
 ## Fabrication status
 
-The board passes the design rule check with no errors, and its fabrication data was compared, file by file, with the data the original boards were built from. **No board has been manufactured from this exact file set.**
+**The fabrication data is ready to send.** Upload [`fab/gx85-fabrication.zip`](fab/gx85-fabrication.zip) to the fabricator and, for assembly, [`fab/gx85-assembly.zip`](fab/gx85-assembly.zip). The notes inside state every requirement and answer the usual engineering questions in advance. [fab/README.md](fab/README.md) lists the options to choose on the order form.
 
-Run with KiCad 10.0.6 on 2026-12-22, using the project file and rule file in this repository, with the zones refilled.
+The board needs a fabricator that offers 8 layers, 0.089 mm (3.5 mil) tracks and gaps, 0.20 mm vias that are filled and capped, ENIG and controlled impedance.
 
-**DRC.** 0 errors, 0 unconnected items, 78 warnings.
+The checks below were run with KiCad 10.0.6 on 2026-12-22, with the zones refilled.
+
+**DRC.** 0 errors, 0 unconnected items, 77 warnings.
 
 | Count | Warning |
 |---|---|
 | 56 | Courtyards overlap. The parts are placed closer than their library courtyards, as on the original board |
 | 20 | Footprint library links (the upstream part libraries are not installed) |
-| 1 | A copper web 0.013 mm wide between two via clearance holes on layer 5, at (165.05, 105.18). The production data of the original board has the same web |
 | 1 | Legend clearance: the `+` label overlaps the outline of J1 |
 
 **Board against schematic.** The parity check reports no differences.
@@ -95,13 +96,19 @@ Run with KiCad 10.0.6 on 2026-12-22, using the project file and rule file in thi
 
 **Netlist.** 342 components, 349 nets. The nets and components are identical to those KiCad 10 produces from the unmodified upstream files.
 
-**Fabrication data.** The files in `fab/` were compared with the Gerber, drill, BOM and placement files of the upstream r1.0a production run. Outline, legend, solder mask, paste, slots and non-plated holes match. The copper differs only where this project changed it on purpose: twelve unconnected vias removed, plane copper pulled back to 0.2 mm from the board edge and 0.15 mm from non-plated holes, and the planes refilled by KiCad 10. [fab/README.md](fab/README.md) has the full comparison and the requirements for the fabricator.
+**Fabrication data.** Three checks, described in [fab/README.md](fab/README.md):
 
-## Before you order
+- The nets rebuilt from the Gerber and drill files alone match the IPC-D-356 netlist: 2764 test points on 349 nets, no net split and no two nets joined.
+- The checks a fabricator runs on incoming data (gaps, copper width, annular rings, hole and edge clearances, solder mask, legend, paste) find nothing below the design minimums. Against the published capability table of a prototype fabricator the board is inside every limit except four, where it is slightly tighter than the published figure. All four are inherited from the upstream layout, which was built with them, and the fabrication notes name them as intended.
+- Against the Gerber, drill, BOM and placement files of the upstream r1.0a production run, the data differs only where this project changed it on purpose.
 
-- **The vias must be filled and capped.** The layout has 0.2 mm vias inside component pads, including pads of the FPGA. The fabrication notes say so; make sure your fabricator quotes for it.
-- **The impedance needs the fabricator's confirmation.** The 100 ohm pair geometry is that of the upstream production stackup. Ask the fabricator to confirm it on theirs.
-- **The legend carries the upstream name and logos**, as on the original board. If you distribute boards made from this derivative, add your own marking so that they are not taken for original ButterStick hardware.
+**Impedance.** For the stackup in the fabrication notes, the IPC-2141 formulas give 97 to 102 ohm for the differential pairs on layers 1 and 8 and 98 to 105 ohm on layers 3 and 6, for a relative permittivity of 3.9 to 4.5. The target is 100 ohm, and the notes let the fabricator trim the track width on their material.
+
+No board has been manufactured from this exact file set. The layout it derives from was, as ButterStick r1.0a.
+
+## Marking
+
+The legend carries the upstream name and logos, as on the original board. If you distribute boards made from this derivative, add your own marking so that they are not taken for original ButterStick hardware.
 
 ## Licence
 

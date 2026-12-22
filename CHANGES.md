@@ -4,7 +4,7 @@
 
 **Modified on 2026-12-22**, in two steps: the port to KiCad 10, and the clean-up for fabrication.
 
-Not modified: the circuit, component values, footprints, placement, the routing of every connected net, the stack-up and the legend artwork.
+Not modified: the circuit, component values, footprints, placement and the stack-up. The routing of every connected net is unchanged apart from one via that was moved by 0.1 mm. The legend artwork is unchanged apart from the outline width of the logo fills.
 
 ## 1. Port to KiCad 10
 
@@ -34,23 +34,27 @@ Not modified: the circuit, component values, footprints, placement, the routing 
 
    A 0.025 mm leftover segment of `/SYZYGY2.C2P_CLK_N` on layer 6 at (141.625, 111.8), lying inside other copper of the net, was removed as well. The board still has 0 unconnected items.
 8. **Solder jumpers JP1 to JP3 declared as net ties.** Their two pads are bridged by copper on purpose. KiCad 10 needs the pads named as a net-tie group to accept that.
-9. **Zones refilled by KiCad 10** under the rules of this project. Plane copper now stays 0.2 mm from the board edge and 0.15 mm from non-plated holes. Each zone keeps its own clearance (0.09 to 0.15 mm).
-10. **One zone removed.** A `/sheetFPGA/VDDAUXA` zone on the bottom layer around (136.8, 108.1) filled to a 0.2 mm island that touched nothing. The production data of the original board has no copper there.
-11. **Solder mask and paste settings restored.** Mask expansion 0.035 mm and paste clearance -0.015 mm, the values of the upstream production Gerbers. The upstream board file had both at 0.
-12. **Footprint attributes.** The nine logo footprints are excluded from the placement files. The eight of them that have no symbol are also marked "not in schematic" and excluded from the BOM. The LEDs D1 to D7, the oscillator X1 and U18 are marked surface-mount. The unfitted parts are marked "do not populate". Fiducials and test points are excluded from the BOM, and the headers J6 and J7, which are not in the BOM, from the placement files.
-13. **Footprint fields.** The Datasheet field of 14 footprints and the part number of 4 footprints were synchronised with the schematic.
+9. **One via moved by 0.1 mm.** The `+2V5` via at (134.9, 123.3) is now at (135.0, 123.3), and the three track segments on layer 8 that lead to it were adjusted. Its pad was 0.165 mm from the wall of a non-plated locating hole of J5 and is now 0.22 mm from it.
+10. **Zones refilled by KiCad 10** under the rules of this project. Plane copper now stays 0.2 mm from the board edge, 0.25 mm from the non-plated holes and 0.20 mm or more from every via hole. Each zone keeps its own clearance (0.09 to 0.15 mm), with one exception: the clearance of the `P_1.35_DRAM` plane on layer 4 was widened from 0.09 to 0.10 mm.
+11. **One zone removed.** A `/sheetFPGA/VDDAUXA` zone on the bottom layer around (136.8, 108.1) filled to a 0.2 mm island that touched nothing. The production data of the original board has no copper there.
+12. **One rule area added** on layer 5 at (165.05, 105.175), 0.16 mm x 0.19 mm, which keeps zone fills out. Between two via clearance holes the ground fill ended in two tips joined by a neck 0.013 mm wide. The production data of the original board has the same neck. The rule area removes it.
+13. **Solder mask and paste settings restored.** Mask expansion 0.035 mm and paste clearance -0.015 mm, the values of the upstream production Gerbers. The upstream board file had both at 0.
+14. **Vias marked as filled and capped**, in the board setup and on each of the 1151 vias. KiCad 10 can record this treatment (IPC-4761 type VII); the upstream project stated it only in its fabrication notes. The Gerber and drill files are not affected.
+15. **Outline of the logo fills set to zero width.** 32 filled polygons, in the two logos on layer 1 and its solder mask and in the name logo on both legends, had an outline 0.01 mm wide. They were plotted as a fill plus 0.01 mm strokes, which a fabricator's check reads as tracks 0.01 mm wide. The shapes change by 0.005 mm.
+16. **Footprint attributes.** The nine logo footprints are excluded from the placement files. The eight of them that have no symbol are also marked "not in schematic" and excluded from the BOM. The LEDs D1 to D7, the oscillator X1 and U18 are marked surface-mount. The unfitted parts are marked "do not populate". Fiducials and test points are excluded from the BOM, and the headers J6 and J7, which are not in the BOM, from the placement files.
+17. **Footprint fields.** The Datasheet field of 14 footprints and the part number of 4 footprints were synchronised with the schematic.
 
 ### Schematic
 
-14. **"Do not populate"** set on the 13 resistors whose value is `DNP`: R10, R11, R20, R21, R24 to R29, R46, R49 and R50.
-15. **"Exclude from BOM"** set on the fiducials FID1 to FID6 and the test points TP1 and TP5 to TP11.
-16. **Part number added** to the 22 uF capacitors C58, C59, C140 and C141: `CC0603MRX5R5BB226`, as in the upstream production BOM. The upstream schematic has no part number for them.
+18. **"Do not populate"** set on the 13 resistors whose value is `DNP`: R10, R11, R20, R21, R24 to R29, R46, R49 and R50.
+19. **"Exclude from BOM"** set on the fiducials FID1 to FID6 and the test points TP1 and TP5 to TP11.
+20. **Part number added** to the 22 uF capacitors C58, C59, C140 and C141: `CC0603MRX5R5BB226`, as in the upstream production BOM. The upstream schematic has no part number for them.
 
 ### Project
 
-17. **Copper-to-hole clearance** set to 0.15 mm in the board setup. It was 0, which let the refilled planes reach the edge of the non-plated holes.
-18. **Rule file reduced to two rules.** The earlier rule file repeated the board minimums as unconditional rules. An unconditional clearance rule takes priority over the clearances set on the zones, so a refill would have shrunk every plane clearance to the 0.089 mm minimum.
-19. **Fabrication data added** in `fab/`.
+21. **Copper-to-hole clearance** set to 0.15 mm in the board setup. It was 0, which let the refilled planes reach the edge of the non-plated holes.
+22. **Rule file rewritten, four rules.** An annular ring of 0.1 mm on every plated hole, through vias only, and two clearances for the non-plated holes: 0.2 mm to any copper and 0.25 mm to zone fills. The earlier rule file repeated the board minimums as unconditional rules. An unconditional clearance rule takes priority over the clearances set on the zones, so a refill would have shrunk every plane clearance to the 0.089 mm minimum.
+23. **Fabrication data added** in `fab/`: two archives ready to send, with their contents unpacked beside them.
 
 ## How the changes were checked
 
@@ -60,7 +64,10 @@ All checks were run with KiCad 10.0.6.
 - ERC reports the same 321 findings, by type and count, for this project and for the unmodified upstream files.
 - DRC with the zones refilled reports 0 errors, 0 unconnected items and no schematic parity issue. A second refill leaves the board file unchanged.
 - When KiCad loads and saves each schematic file and the board again, the files come out byte for byte the same.
-- The fabrication data was compared with the Gerber, drill, BOM and placement files of the upstream r1.0a production run. `fab/README.md` gives the result layer by layer.
+- The nets rebuilt from the Gerber and drill files match the IPC-D-356 netlist, and the Gerber and drill files pass the checks a fabricator runs on incoming data.
+- The fabrication data was compared with the Gerber, drill, BOM and placement files of the upstream r1.0a production run.
+
+`fab/README.md` gives the results of the last two checks.
 
 ## Note for anyone repeating the conversion
 

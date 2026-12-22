@@ -1,0 +1,65 @@
+GX-85 ASSEMBLY NOTES
+====================
+
+Board        GX-85, layout revision r1.0a
+Data issue   2, 2026-12-22
+Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1.2)
+
+
+1. FILES
+
+  gx85-bom.csv               bill of materials: 57 lines, 306 parts to fit.
+                             Columns: Item, Qty, References, Value, Footprint, Manufacturer,
+                             MPN, Rating. Every line has a manufacturer part number.
+  gx85-top-pos.csv           placement, top side: 119 rows
+  gx85-bottom-pos.csv        placement, bottom side: 193 rows
+  gx85-assembly-drawing.pdf  reference designators, top and bottom, and these notes
+  gx85-F_Paste.gtp           solder paste, top
+  gx85-B_Paste.gbp           solder paste, bottom
+  gx85-Edge_Cuts.gm1         board outline
+  gx85-assembly-notes.txt    this file
+
+  The fabrication archive (gx85-fabrication.zip) holds the bare-board data.
+
+
+2. PLACEMENT DATA
+
+  Columns: Ref, Val, Package, PosX, PosY, Rot, Side. Millimetres and degrees.
+  Origin: the top left corner of the board, the same as in the Gerber and drill files.
+  X runs to the right and Y upwards, so every Y is negative. Both files use the view from
+  the top side: the X of bottom-side parts is not mirrored.
+  Rotations are as KiCad reports them, the same convention as in the placement files
+  of the upstream production run. Check the orientation of polarised parts against the
+  drawing and the legend.
+  The two files list the 306 parts of the BOM and the six fiducials.
+
+
+3. WHAT IS FITTED
+
+  - Fiducials: FID1 to FID3 on the top, FID4 to FID6 on the bottom. 0.75 mm copper in a
+    1.5 mm solder mask opening.
+  - Both sides carry surface-mount parts: 116 parts on the top, 190 on the bottom.
+  - BGAs, all on the top side, 0.8 mm pitch: U4 (381 balls), U11 and U12 (96 balls each).
+    The vias in their pads are filled and plated over.
+  - One through-hole part is fitted: the Ethernet jack CON1, top side.
+  - Not fitted: R10, R11, R20, R21, R24 to R29, R46, R49 and R50. They are in neither
+    the BOM nor the placement files, and crossed out in the drawing.
+  - Not fitted unless wanted: the pin headers J6 (JTAG, 1 x 6) and J7 (external power,
+    1 x 2), 2.54 mm pitch, top side. They are in neither the BOM nor the placement files.
+  - No part: test points TP1 and TP5 to TP11, solder jumpers JP1 to JP3 (closed in
+    copper), net tie NT1, mounting holes H1 and H2.
+
+
+4. STENCIL
+
+  The paste files give the apertures. They are drawn 0.015 mm smaller than the pads on
+  each side. The fiducials and test points have no paste.
+
+
+5. ALTERNATIVE FOR U18
+
+  U18 is a TPS2121RUXR power multiplexer. The upstream project replaced it in its 2021
+  production run because the part was hard to buy (change notice ECN 001, in the upstream
+  repository under hardware/ButterStick_r1.0/Production/ECN/ECN_001): U18 is left out
+  and a 0603 zero-ohm resistor (Yageo RC0603JR-130RL) is soldered across its pads so that
+  it joins pins 1, 2, 7 and 8. This BOM lists the part of the schematic, TPS2121RUXR.
