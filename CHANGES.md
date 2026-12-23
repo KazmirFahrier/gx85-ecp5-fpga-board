@@ -2,7 +2,7 @@
 
 **Source.** <https://github.com/butterstick-fpga/butterstick-hardware>, directory `hardware/ButterStick_r1.0`, commit `0694ddfa9824a07f0c6c6981186e45f80187659c` (2023-09-19). Original design by Greg Davill (GsD), CERN Open Hardware Licence v1.2.
 
-**Modified on 2026-12-22**, in four steps: the port to KiCad 10, the clean-up for fabrication, corrections after an independent audit (section 3), and corrections after a second audit (section 4).
+**Modified by Kazmir Fahrier on 2026-12-22**, in five steps: the port to KiCad 10, the clean-up for fabrication, corrections after an independent audit (section 3), corrections after a second audit (section 4), and corrections after a review of the documents (section 5).
 
 Not modified: the circuit, component values, footprints, placement and the stack-up. The routing of every connected net is unchanged apart from one via that was moved by 0.1 mm. The legend is unchanged apart from the marks (items 15, 25 and 26).
 
@@ -41,7 +41,7 @@ Not modified: the circuit, component values, footprints, placement and the stack
 13. **Solder mask and paste settings restored.** Mask expansion 0.035 mm and paste clearance -0.015 mm, the values of the upstream production Gerbers. The upstream board file had both at 0.
 14. **Vias marked as filled and capped**, in the board setup and on each of the 1151 vias. KiCad 10 can record this treatment (IPC-4761 type VII); the upstream project stated it only in its fabrication notes. The Gerber and drill files are not affected.
 15. **Outline of the logo fills set to zero width.** 32 filled polygons, in the two logos on layer 1 and its solder mask and in the name logo on both legends, had an outline 0.01 mm wide. They were plotted as a fill plus 0.01 mm strokes, which a fabricator's check reads as tracks 0.01 mm wide. The shapes change by 0.005 mm.
-16. **Footprint attributes.** The nine logo footprints are excluded from the placement files. The eight of them that have no symbol are also marked "not in schematic" and excluded from the BOM. The LEDs D1 to D7, the oscillator X1 and U18 are marked surface-mount. The unfitted parts are marked "do not populate". Fiducials and test points are excluded from the BOM, and the headers J6 and J7, which are not in the BOM, from the placement files.
+16. **Footprint attributes.** The nine logo footprints were excluded from the placement files (five of them were removed later, item 25). The eight of them that have no symbol were also marked "not in schematic" and excluded from the BOM. The LEDs D1 to D7, the oscillator X1 and U18 are marked surface-mount. The unfitted parts are marked "do not populate". Fiducials and test points are excluded from the BOM, and the headers J6 and J7, which are not in the BOM, from the placement files.
 17. **Footprint fields.** The Datasheet field of 14 footprints and the part number of 4 footprints were synchronised with the schematic.
 
 ### Schematic
@@ -98,7 +98,7 @@ The circuit, the routing, the holes, the outline, the paste, the BOM and the pla
 ### Documents
 
 33. **`README.md`.** The date and extent of the modifications; the headers J6 and J7, which are not fitted, and the input voltage; the two names of the port C supply; the DRC and ERC checks that are switched off; the four intended joints between nets; the marks on the board.
-34. **`fab/README.md`.** The capability table has six more rows. It said that the board was tighter than the published limits in four rows. The number is twelve (the first version of this step gave ten; see item 37).
+34. **`fab/README.md`.** The capability table has six more rows. It said that the board was tighter than the published limits in four rows. The number is twelve as drawn, and ten if the fabricator makes the solder mask openings the size of the pads (see items 37 and 42).
 
 ## 4. Corrections after a second audit, 2026-12-22
 
@@ -106,9 +106,20 @@ The second audit checked the result of section 3. The board stays **Rev A**: cop
 
 35. **Board file.** The hidden property "Sheetfile" of 12 footprints (H1, H2, R1 to R3, FID1 to FID6 and LOGO2) named the root sheet of the upstream project, `ButterStick.kicad_sch`. It now names `gx85.kicad_sch`. These 12 lines are the only change in the design files.
 36. **Fabrication notes, issue 4.** Added to section 5: the distance from solder mask openings to tracks, and the spacing of tracks of the same net. Section 6 says that the openings may be made as large as the pads. The three SYZYGY logos are named among the marks.
-37. **`fab/README.md`.** The capability table has four more rows. In two of them, solder mask opening to track and spacing of tracks of the same net, the board is tighter than the published figure. That makes twelve such rows. The two others, BGA pad and component hole to track, are met. The table says which published rows it leaves out, and the text says where the paste and outline files of the assembly archive are unpacked.
+37. **`fab/README.md`.** The capability table has four more rows. In two of them, solder mask opening to track and spacing of tracks of the same net, the board is tighter than the published figure. That makes twelve such rows as drawn, and ten if the fabricator makes the solder mask openings the size of the pads. The two others, BGA pad and component hole to track, are met. The table says which published rows it leaves out, and the text says where the paste and outline files of the assembly archive are unpacked.
 38. **Assembly drawing and notes, issue 4.** The headers J6 and J7, which are not fitted, are crossed out.
 39. **`README.md`.** U2 and U5 added to the parts without a body in the 3D view; the number of rows; a sentence on the "GX-85" that a module in J4 hides.
+
+## 5. Corrections after a review of the documents, 2026-12-22
+
+The figures of the capability table were compared again with the fabricator's page, and the repository was read as a buyer would read it. The board stays **Rev A**. The 23 Gerber, drill, netlist, job, BOM and placement files differ from the previous issue in their date lines only.
+
+40. **Title blocks.** Comment 4 of the board and of the 16 schematic files, the notice of modification, is shorter. The earlier text ran out of the frame. Nothing else changed in the design files.
+41. **`fab/README.md`, ordering.** New rows for the stack-up and the via option, and a text for the remark field of the order form.
+42. **`fab/README.md`, capability table, and fabrication notes, issue 5.** The two solder mask rows are met if the openings are made the size of the pads; the notes offer this for the narrow webs of the SOT-563 parts as well as removing them. The pad to track gap is given as 0.090 mm at 16 places outside the BGAs, not 0.089 mm at 18. The narrow mask distances are counted as 60 pairs of a pad and a neighbouring net; the earlier figure of 81 counted track segments. The row for pad holes says where it goes beyond the published wording.
+43. **Assembly drawing and notes, issue 5.** Y1 is called a crystal, not an oscillator. Parts that are not fitted are grey, with a thin cross behind the name. The names of the test points no longer cover other parts, J2 has a closed outline, and the outlines of J3 to J5 are thin.
+44. **`docs/` added:** the schematic as a PDF and pictures of both sides.
+45. **`README.md`.** Status and advice for the order at the top, the crystal Y1, the origin of the sheet file names, and the name of the person who made the modifications.
 
 ## How the changes were checked
 
@@ -119,7 +130,7 @@ All checks were run with KiCad 10.0.6.
 - DRC with the zones refilled reports 0 errors, 0 unconnected items and no schematic parity issue. A second refill leaves the board file unchanged.
 - When KiCad loads and saves each schematic file and the board again, the files come out byte for byte the same.
 - The nets rebuilt from the Gerber and drill files match the IPC-D-356 netlist, and the Gerber and drill files pass the checks a fabricator runs on incoming data.
-- For sections 3 and 4, all fabrication files were exported again and compared with the published ones, line by line and, where they differ, as images. The netlist is the same apart from the title-block fields.
+- For sections 3 to 5, all fabrication files were exported again and compared with the published ones, line by line and, where they differ, as images. The netlist is the same apart from the title-block fields.
 - The fabrication data was compared with the Gerber, drill, BOM and placement files of the upstream r1.0a production run.
 
 `fab/README.md` gives the results of the checks on the fabrication data.

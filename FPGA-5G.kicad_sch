@@ -11,7 +11,7 @@
 		(comment 1 "Functional prototyping board for the Lattice ECP5.")
 		(comment 2 "SYZYGY compatible")
 		(comment 3 "Derived from ButterStick r1.0a by Greg Davill (GsD), CERN OHL v1.2")
-		(comment 4 "Modified version of ButterStick r1.0a, 2026-12-22: KiCad 10 port, fabrication clean-up, new marks (see CHANGES.md)")
+		(comment 4 "Modified 2026-12-22: KiCad 10 port, fabrication clean-up, new marks. See CHANGES.md")
 	)
 	(lib_symbols
 		(symbol "gkl_lattice:ECP5UM5G_85_CABGA381"

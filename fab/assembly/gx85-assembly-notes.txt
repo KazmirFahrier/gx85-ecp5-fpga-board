@@ -2,7 +2,7 @@ GX-85 ASSEMBLY NOTES
 ====================
 
 Board        GX-85 Rev A, 2026-12-22, derived from ButterStick r1.0a by Greg Davill
-Data issue   4, 2026-12-22
+Data issue   5, 2026-12-22
 Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1.2)
 
 
@@ -44,10 +44,10 @@ Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1
   - One through-hole part is fitted: the Ethernet jack CON1, top side. The USB-C connector
     J1 is a surface-mount part whose four shell tabs go into plated slots.
   - Not fitted: R10, R11, R20, R21, R24 to R29, R46, R49 and R50. They are in neither
-    the BOM nor the placement files, and crossed out in the drawing.
+    the BOM nor the placement files, and are grey, with a cross, in the drawing.
   - Not fitted unless wanted: the pin headers J6 (JTAG, 1 x 6) and J7 (external power,
     1 x 2), 2.54 mm pitch, top side. They are in neither the BOM nor the placement files, and
-    crossed out in the drawing.
+    are grey, with a cross, in the drawing.
   - No part: test points TP1 and TP5 to TP11, solder jumpers JP1 to JP3 (closed in
     copper), net tie NT1, mounting holes H1 and H2.
 
@@ -75,7 +75,7 @@ Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1
   In the assembly drawing:
 
     - U3, U4, U18, D1 to D7 and X1: a FILLED BLACK CORNER of the dashed outline marks pin 1.
-    - All other ICs, the transistors Q1 to Q4 and the oscillator Y1: a CUT CORNER of the
+    - All other ICs, the transistors Q1 to Q4 and the crystal Y1: a CUT CORNER of the
       outline marks pin 1.
     - C165: the plus sign and the two cut corners mark the positive side.
     - Resistors, the other capacitors, inductors, ferrite beads and the buttons SW1 and SW2

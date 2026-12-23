@@ -1,6 +1,6 @@
 # GX-85 fabrication and assembly data
 
-GX-85 Rev A, data issue 4, generated on 2026-12-22 with KiCad 10.0.6 from `gx85.kicad_pcb` and `gx85.kicad_sch` in this repository.
+GX-85 Rev A, data issue 5, generated on 2026-12-22 with KiCad 10.0.6 from `gx85.kicad_pcb` and `gx85.kicad_sch` in this repository.
 
 ## Ordering
 
@@ -13,17 +13,21 @@ On the order form, choose:
 | Layers | 8 |
 | Size | 80 mm x 49 mm (the job file says 80.1 x 49.1 mm because it adds the 0.1 mm width of the outline line) |
 | Thickness | 1.6 mm |
+| Stack-up | Custom, as in section 3 of the notes: 0.075 mm prepreg between layers 1-2 and 7-8, 0.130 mm core between 2-3 and 6-7. Do not choose a standard stack-up |
 | Material | FR-4, Tg 170 |
-| Copper | 1 oz outer, 1 oz inner |
+| Copper | 1 oz outer, 1 oz inner. Choose the inner copper: 0.5 oz is a common default |
 | Smallest track and gap | 0.089 mm (3.5 mil) |
 | Smallest hole | 0.2 mm, in a 0.4 mm pad |
+| Via option | 0.20 mm hole with a 0.40 mm pad. 535 holes have this size (531 vias and the four holes of U18). Fabricators list it as an option of its own, often with a surcharge for 0.2 mm holes with pads under 0.45 mm |
 | Via process | Epoxy filled and capped (via in pad) |
 | Surface finish | ENIG |
 | Solder mask, legend | Blue, white |
 | Impedance control | Yes. The table is in the notes |
 | Electrical test | 100 % |
 
-If the form has a remark field, write "See gx85-fab-notes.txt in the archive".
+Put this in the remark field, or send it to the fabricator:
+
+> Please read gx85-fab-notes.txt. Section 3: custom stack-up, 100 ohm differential. Section 5: features tighter than your standard limits are intended; please confirm you can build them. The four 0.20 mm holes of U18 (tool T2) are vias: fill, cap and plate over like the others. Make the solder mask openings the size of the pads, or remove the 32 narrow mask webs in the SOT-563 footprints.
 
 **Assembly.** Send [`gx85-assembly.zip`](gx85-assembly.zip) as well. It holds the BOM, the placement files, the paste layers, the assembly drawing and the assembly notes.
 
@@ -93,18 +97,18 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 ## Against a published capability table
 
-The limits are those JLCPCB publishes for multilayer boards ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities), read on 2026-12-22). They are typical of the fabricators that offer filled vias on prototype orders. The GX-85 figures are exact, from KiCad's rule checker and the design data. Only the distance from legend to pad is measured on images of the Gerber files, at 0.01 mm per pixel. Figures in bold are tighter than the published limit. The table names every published limit for multilayer boards with 1 oz copper that applies to a feature of this board. It leaves out the rows for features the board does not have (castellated holes, plated edges, blind slots, back-drilling, non-plated slots, copper rings on non-plated holes, hatched copper, coils, vias plugged with solder mask, V-cuts and panels), and tolerances and recommendations.
+The limits are those JLCPCB publishes for multilayer boards ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities), all figures read from that page on 2026-12-22). They are typical of the fabricators that offer filled vias on prototype orders. The GX-85 figures are exact, from KiCad's rule checker and the design data. Only the distance from legend to pad is measured on images of the Gerber files, at 0.01 mm per pixel. Figures in bold are tighter than the published limit. The table names every published limit for multilayer boards with 1 oz copper that applies to a feature of this board. It leaves out the rows for features the board does not have (castellated holes, plated edges, blind slots, back-drilling, non-plated slots, copper rings on non-plated holes, hatched copper, coils, vias plugged with solder mask, V-cuts and panels), and tolerances and recommendations.
 
 | Feature | Published limit | GX-85 |
 |---|---|---|
 | Layers, thickness | up to 32 layers, 1.6 mm standard | 8 layers, 1.6 mm |
-| Track and gap, 1 oz | 3.5 mil, given as 0.09 mm | 3.5 mil, which is 0.0889 mm exactly |
+| Track and gap, 1 oz | 3.5 mil, given as 0.09 mm | 3.5 mil, which is 0.0889 mm exactly. The page accepts 3 mil in BGA fan-outs |
 | Tracks of the same net, side by side | 0.25 mm | **from 0.089 mm** on 49 signal nets, most of them in the length-matching meanders of the memory nets |
 | Via hole and pad | hole 0.15 mm or more, pad 0.1 mm larger than the hole | 0.20 mm hole in a 0.40 or 0.45 mm pad |
 | Filled and capped vias | holes of 0.15 to 0.55 mm | 0.20 mm |
 | Via hole to hole | 0.2 mm | 0.30 mm or more |
-| Pad hole to any other hole | 0.45 mm | 0.45 mm or more, except **0.300 mm at one place**, pad 8 of U18 to a via of the same net (+5V), and **0.346 mm at one place**, a peg hole of J5 to a +2V5 via |
-| Ring of component holes | 0.15 mm | 0.20 mm or more, except **0.10 mm at the four holes of U18** |
+| Pad hole to pad hole | 0.45 mm | 0.45 mm or more between pad holes. The page has no row for a pad hole next to a via, or for a non-plated hole. Applied to these too, which is our stricter reading, the figure is missed at two places: **0.300 mm at one place**, pad 8 of U18 to a via of the same net (+5V), and **0.346 mm at one place**, a peg hole of J5 to a +2V5 via |
+| Ring of component holes | 0.15 mm (0.20 mm recommended) | 0.20 mm or more, except **0.10 mm at the four holes of U18** |
 | Component hole to track, outer layers | 0.28 mm | 0.28 mm or more |
 | Component hole to inner copper | 0.30 mm | 0.30 mm or more, except the four holes of U18: **0.20 mm on layers 2, 4 and 7** and **0.25 mm on layer 5** |
 | Hole wall to copper of another net | 0.2 mm | 0.20 mm or more, except **0.19 mm at 51 places** where a track passes a via |
@@ -112,21 +116,21 @@ The limits are those JLCPCB publishes for multilayer boards ([capabilities page]
 | Smallest non-plated hole | 0.5 mm | 0.65 mm |
 | Plated slot | 0.35 mm wide or more, length at least twice the width | 0.6 x 1.2 mm and 0.6 x 1.7 mm |
 | Copper to routed edge | 0.2 mm | 0.20 mm or more |
-| Pad to track | 0.1 mm, 0.09 mm at BGA pads | 0.10 mm or more, except **0.089 to 0.098 mm at 18 places** away from the BGAs |
+| Pad to track | 0.1 mm, 0.09 mm at BGA pads | 0.10 mm or more, except **0.090 to 0.098 mm at 16 places** outside the BGAs: U3 (12), U9 (2), U6 and U10. At the balls of U4 it is 0.090 mm or more |
 | SMD pad to pad | 0.15 mm | 0.15 mm or more, except **0.10 mm inside the eight SOT-563 footprints** |
 | BGA pad | 0.2 mm | 0.40 mm |
 | Smallest SMD pad | 0.25 x 0.25 mm | 0.25 mm or wider, except **0.20 mm at 15 pads**: all seven of U3 and eight of U18 |
-| Solder mask web | 0.10 mm | 0.10 mm or more, except **0.03 mm at 32 places** inside the eight SOT-563 footprints |
-| Solder mask opening to track | 0.09 mm, with openings as large as the pads | **from 0.055 mm**; 81 pairs of pad and track are under the limit. The openings are drawn 0.035 mm larger than the pads. The fabricator is allowed to make them as large as the pads, and then the distance is 0.09 mm or more |
+| Solder mask web | 0.10 mm | 0.10 mm or more, except **0.03 mm at 32 places** inside the eight SOT-563 footprints, as drawn. The page gives this limit as pad spacing. The pads are 0.10 mm apart, so with openings the size of the pads the row is just met |
+| Solder mask opening to track | 0.09 mm | **from 0.055 mm**, as drawn. 60 pairs of a pad and a neighbouring net are under the limit. The openings are drawn 0.035 mm larger than the pads. The fabricator is allowed to make them the size of the pads, and then the row is met: the smallest gap from a pad to a track is 0.0900 mm |
 | Legend to pad | 0.15 mm | **from 0.07 mm** beside many small parts and test points; clear of every mask opening |
 | Legend | lines 0.15 mm, text 1.0 mm high | **lines from 0.12 mm, 15 labels 0.8 mm high** |
 | Impedance | +/- 10 % | 100 ohm differential +/- 10 % |
 
-Twelve rows have a figure in bold. All twelve come from the upstream layout, and the original boards were built with them. The fabrication notes list them as intended, so that they do not come back as questions.
+Twelve rows have a figure in bold: the board misses **twelve published figures as drawn, and ten if the fabricator makes the solder mask openings the size of the pads**. The rows for the mask web and for mask opening to track are met then. All twelve come from the upstream layout, and the original boards were built with them. The fabrication notes list them as intended, so that they do not come back as questions.
 
 - **Three rows concern the small holes of U18** (ring, inner copper, hole to hole). These four holes are 0.20 mm wide, lie inside the solder pads 1, 2, 7 and 8 and take no lead. They are vias in function, but KiCad writes them to the drill file as component holes, so a check of the data applies the limits for component holes. The notes tell the fabricator to make them as vias. By the limits for vias (hole to hole 0.2 mm, hole to copper 0.2 mm, pad 0.1 mm larger than the hole) they pass.
-- **The hole of J5** is 0.346 mm from the via that this project moved away from it. In the upstream layout the distance was 0.290 mm.
-- **The 32 mask webs** cannot be printed. The notes ask the fabricator to remove them, so that each row of SOT-563 pads shares one opening.
+- **The peg hole of J5** is not plated and is 0.346 mm from the via that this project moved away from it. In the upstream layout the distance was 0.290 mm.
+- **The 32 mask webs** are too narrow as drawn. The notes ask the fabricator either to make the openings the size of the pads, which gives webs of 0.10 mm, or to remove the webs, so that each row of SOT-563 pads shares one opening.
 - **Tracks of the same net** that lie close together cannot make a short between nets. The figure concerns the shape of the meanders, and every such gap is as wide as the smallest gap between nets or wider.
 - The hole wall and the pad to track gap miss their limits by about 0.01 mm.
 

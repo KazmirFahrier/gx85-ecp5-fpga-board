@@ -2,7 +2,7 @@ GX-85 FABRICATION NOTES
 =======================
 
 Board        GX-85 Rev A, 2026-12-22, derived from ButterStick r1.0a by Greg Davill
-Data issue   4, 2026-12-22
+Data issue   5, 2026-12-22
 Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1.2)
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -170,11 +170,12 @@ should be needed.
     0.45 mm or more from the next hole, every via 0.30 mm or more.
   - Pad gap of 0.10 mm in the eight SOT-563 regulators U6 to U10 and U13 to U15. As
     drawn, the solder mask web between those pads is 0.03 mm, 32 webs in all (20 on the
-    top, 12 on the bottom): remove them. All other mask webs are 0.10 mm or wider.
+    top, 12 on the bottom). Either make the openings the size of the pads, which gives webs
+    of 0.10 mm, or remove these webs. All other mask webs are 0.10 mm or wider.
   - Solder mask opening to a track of another net: from 0.055 mm, because the openings are
     drawn 0.035 mm larger than the pads and tracks pass pads at 0.09 mm or more, for
-    example at U3. 81 pairs of pad and track are closer than 0.09 mm in this sense. If you
-    need 0.09 mm, make the openings as large as the pads (section 6).
+    example at U3. 60 pairs of a pad and a neighbouring net are closer than 0.09 mm in this
+    sense. If you need 0.09 mm, make the openings the size of the pads (section 6).
   - Gaps between neighbouring tracks of the same net: from 0.089 mm, on 49 signal nets,
     most of them in the length-matching meanders of the memory nets on layers 1, 3, 6
     and 8. They are intended: do not close or widen them.

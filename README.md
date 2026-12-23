@@ -4,7 +4,13 @@ A Lattice ECP5 FPGA development board with DDR3L memory, Gigabit Ethernet, high-
 
 **GX-85 is a derivative of [ButterStick r1.0a](https://github.com/butterstick-fpga/butterstick-hardware) by Greg Davill (GsD).** The circuit and the layout are the upstream design. This repository ports the project to the KiCad 10 file format, cleans the board up for fabrication, and adds the fabrication and assembly files. [CHANGES.md](CHANGES.md) lists every modification with its date. It is published under the same licence as the original, the CERN Open Hardware Licence v1.2.
 
-**Modified on 2026-12-22**, in three steps: the port to KiCad 10; a clean-up of the board for fabrication, in which the copper was changed (12 vias and seven track stubs removed, one via moved by 0.1 mm, all planes refilled); and a round of corrections after an audit, in which the upstream name and logos were taken off the board and replaced by its own name, revision and date. The title blocks of the board and of every schematic sheet carry a short form of this notice.
+**Status: ready to order, not yet built.** No board has been made from these files. As drawn, the board is tighter than the published limits of a typical prototype fabricator in twelve places, all taken over from the upstream layout. It is ten if the fabricator makes the solder mask openings the size of the pads, which the notes allow. Order it as an advanced 8-layer service (0.089 mm track and gap, filled and capped 0.20 mm vias, controlled impedance), not as the cheapest one, and ask the fabricator to confirm sections 3 and 5 of `gx85-fab-notes.txt` before production. See [fab/README.md](fab/README.md#ordering).
+
+![GX-85, top side](docs/gx85-top.png)
+
+*Rendered from the board file in KiCad's standard colours; the order specifies a blue solder mask. Parts without a 3D model show bare pads. [Bottom side](docs/gx85-bottom.png), [schematic as PDF](docs/gx85-schematic.pdf).*
+
+**Modified by Kazmir Fahrier on 2026-12-22**, in five steps: the port to KiCad 10; a clean-up of the board for fabrication, in which the copper was changed (12 vias and seven track stubs removed, one via moved by 0.1 mm, all planes refilled); a round of corrections after an audit, in which the upstream name and logos were taken off the board and replaced by its own name, revision and date; and two rounds of corrections to the documents and drawings. The title blocks of the board and of every schematic sheet carry a short form of this notice.
 
 This project is not affiliated with or endorsed by the original author. The upstream board is OSHWA certified (AU000016). That certification belongs to the original and does not extend to this derivative.
 
@@ -19,7 +25,7 @@ This project is not affiliated with or endorsed by the original author. The upst
 | USB | USB3343 high-speed PHY on ULPI, USB-C receptacle |
 | Expansion | 2 x SYZYGY standard port, 1 x SYZYGY transceiver port (TXR-4) |
 | Storage | microSD socket |
-| Clocks | 30 MHz and 25 MHz oscillators |
+| Clocks | 30 MHz oscillator (X1) and 25 MHz crystal (Y1) |
 | User I/O | 7 RGB LEDs, 2 push buttons, JTAG header J6 (not fitted, see below) |
 | Power | 5 V from USB-C or from the 2-pin header J7 (not fitted, see below); TPS2121 power mux, LM74700 ideal-diode controller, 8 x TLV62569 buck converters, 2 x TLV75801 LDOs |
 | PCB | 80 mm x 49 mm, 8 copper layers, 1.6 mm, 0.2 mm vias filled and capped (via in pad), ENIG |
@@ -40,6 +46,7 @@ See the upstream repository for the build variants, photos and the history of th
 | `gx85.kicad_pcb` | The board, fully routed, zones filled |
 | `gx85.kicad_dru` | Four custom design rules |
 | `fab/` | Fabrication and assembly data, ready to send: two archives, their contents unpacked, and a [description](fab/README.md) |
+| `docs/` | The schematic as a [PDF](docs/gx85-schematic.pdf), pictures of the [top](docs/gx85-top.png) and the [bottom](docs/gx85-bottom.png) |
 | `CHANGES.md` | What was changed from the upstream files, and how the changes were checked |
 | `LICENSE` | CERN Open Hardware Licence v1.2 |
 
@@ -65,6 +72,8 @@ gx85.kicad_sch
 |- SYZYGY-2-TXR4    Syzygy-TXR4.kicad_sch
 `- sheetPower       filePower.kicad_sch
 ```
+
+The sub-sheet file names, including the spelling `SYZGY`, are those of the upstream project.
 
 ## Opening the project
 
@@ -120,7 +129,7 @@ ERC ignores three checks. Switched on, one of them reports: 9 junctions where fo
 **Fabrication data.** Three checks, described in [fab/README.md](fab/README.md):
 
 - The nets rebuilt from the Gerber and drill files alone match the IPC-D-356 netlist: 2764 test points on 349 nets, no net split, and no two nets joined apart from the four joints the schematic intends (the closed solder jumpers JP1 to JP3 and the net tie NT1).
-- The checks a fabricator runs on incoming data (gaps, copper width, annular rings, hole and edge clearances, solder mask, legend, paste) find no error. Against the published capability table of a prototype fabricator the board is tighter than the published figure in **twelve rows**: hole wall to track, pad to track, spacing of tracks of the same net, SMD pad gap, SMD pad width, solder mask web, solder mask opening to track, legend size, legend to pad, and three figures of holes in pads, mainly the four small holes of U18. All twelve come from the upstream layout, which was built with them. [fab/README.md](fab/README.md#against-a-published-capability-table) gives the figure and the count for each, and the fabrication notes name them as intended.
+- The checks a fabricator runs on incoming data (gaps, copper width, annular rings, hole and edge clearances, solder mask, legend, paste) find no error. Against the published capability table of a prototype fabricator the board, as drawn, is tighter than the published figure in **twelve rows**: hole wall to track, pad to track, spacing of tracks of the same net, SMD pad gap, SMD pad width, solder mask web, solder mask opening to track, legend size, legend to pad, and three figures of holes in pads, mainly the four small holes of U18. If the fabricator makes the solder mask openings the size of the pads, the two solder mask rows are met and ten rows remain. All twelve come from the upstream layout, which was built with them. [fab/README.md](fab/README.md#against-a-published-capability-table) gives the figure and the count for each, and the fabrication notes name them as intended.
 - Against the Gerber, drill, BOM and placement files of the upstream r1.0a production run, the data differs only where this project changed it on purpose.
 
 **Impedance.** For the stackup in the fabrication notes, the IPC-2141 formulas give 97 to 102 ohm for the differential pairs on layers 1 and 8 and 98 to 105 ohm on layers 3 and 6, for a relative permittivity of 3.9 to 4.5. The target is 100 ohm, and the notes let the fabricator trim the dielectrics, and widen the tracks within limits, on their material.
@@ -131,9 +140,9 @@ No board has been manufactured from this exact file set. The layout it derives f
 
 The board carries its own name and revision, and names its origin. The same text is printed in the legend on both sides:
 
-> GX-85
-> Rev A
-> 2026-12-22
+> GX-85\
+> Rev A\
+> 2026-12-22\
 > Derived from ButterStick r1.0a by Greg Davill, CERN OHL v1.2
 
 On the top the last line is one line, above U4. On the bottom it is set in two lines. A module plugged into J4 hides the "GX-85" on the top; the bottom side carries the same marks. The title blocks of the board and of all 16 schematic files give the same revision (A) and date.
