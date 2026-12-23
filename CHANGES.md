@@ -2,7 +2,7 @@
 
 **Source.** <https://github.com/butterstick-fpga/butterstick-hardware>, directory `hardware/ButterStick_r1.0`, commit `0694ddfa9824a07f0c6c6981186e45f80187659c` (2023-09-19). Original design by Greg Davill (GsD), CERN Open Hardware Licence v1.2.
 
-**Modified by Kazmir Fahrier on 2026-12-22**, in five steps: the port to KiCad 10, the clean-up for fabrication, corrections after an independent audit (section 3), corrections after a second audit (section 4), and corrections after a review of the documents (section 5).
+**Modified by Kazmir Fahrier on 2026-12-22**, in six steps: the port to KiCad 10, the clean-up for fabrication, corrections after an independent audit (section 3), corrections after a second audit (section 4), corrections after a review of the documents (section 5), and last corrections to the root sheet and the documents (section 6).
 
 Not modified: the circuit, component values, footprints, placement and the stack-up. The routing of every connected net is unchanged apart from one via that was moved by 0.1 mm. The legend is unchanged apart from the marks (items 15, 25 and 26).
 
@@ -121,6 +121,14 @@ The figures of the capability table were compared again with the fabricator's pa
 44. **`docs/` added:** the schematic as a PDF and pictures of both sides.
 45. **`README.md`.** Status and advice for the order at the top, the crystal Y1, the origin of the sheet file names, and the name of the person who made the modifications.
 
+## 6. Last corrections, 2026-12-22
+
+The board stays **Rev A** and the data issue stays 5: every file in `fab/fabrication`, `fab/assembly` and both archives is the one of section 5.
+
+46. **`gx85.kicad_sch`.** On the root sheet the symbols that lay over the title block and its notice of modification were moved to the lower left: LOGO2, H1, H2 and FID1 to FID6. Only their positions changed.
+47. **`docs/gx85-schematic.pdf`** plotted again, with the date of the plot and without the pop-up scripts.
+48. **`README.md` and `fab/README.md`.** The status says that the board misses twelve published limits, some of them at many places, instead of "twelve places". The text below the capability table says that the row for pad holes is counted in a stricter reading.
+
 ## How the changes were checked
 
 All checks were run with KiCad 10.0.6.
@@ -130,7 +138,7 @@ All checks were run with KiCad 10.0.6.
 - DRC with the zones refilled reports 0 errors, 0 unconnected items and no schematic parity issue. A second refill leaves the board file unchanged.
 - When KiCad loads and saves each schematic file and the board again, the files come out byte for byte the same.
 - The nets rebuilt from the Gerber and drill files match the IPC-D-356 netlist, and the Gerber and drill files pass the checks a fabricator runs on incoming data.
-- For sections 3 to 5, all fabrication files were exported again and compared with the published ones, line by line and, where they differ, as images. The netlist is the same apart from the title-block fields.
+- For sections 3 to 6, all fabrication files were exported again and compared with the published ones, line by line and, where they differ, as images. The netlist is the same apart from the title-block fields.
 - The fabrication data was compared with the Gerber, drill, BOM and placement files of the upstream r1.0a production run.
 
 `fab/README.md` gives the results of the checks on the fabrication data.

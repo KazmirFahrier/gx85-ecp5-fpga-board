@@ -1799,7 +1799,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 279.4 182.88 0)
+		(at 76.2 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1809,7 +1809,7 @@
 		(dnp no)
 		(uuid "2143f595-751a-47db-b11c-a514f3225849")
 		(property "Reference" "FID5"
-			(at 281.5591 181.7306 0)
+			(at 78.3591 181.7306 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1821,7 +1821,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 281.5591 184.0293 0)
+			(at 78.3591 184.0293 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1833,7 +1833,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_0.75mm_Mask1.5mm"
-			(at 279.4 182.88 0)
+			(at 76.2 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1844,7 +1844,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 279.4 182.88 0)
+			(at 76.2 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1855,7 +1855,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 279.4 182.88 0)
+			(at 76.2 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1865,7 +1865,7 @@
 			)
 		)
 		(property "PN" "DNP"
-			(at 279.4 182.88 0)
+			(at 76.2 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1886,7 +1886,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 271.78 185.42 0)
+		(at 68.58 185.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1896,7 +1896,7 @@
 		(dnp no)
 		(uuid "2be54bf6-da6b-4d30-b669-47dbb3baa1af")
 		(property "Reference" "FID3"
-			(at 273.9391 184.2706 0)
+			(at 70.7391 184.2706 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1908,7 +1908,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 273.9391 186.5693 0)
+			(at 70.7391 186.5693 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1920,7 +1920,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_0.75mm_Mask1.5mm"
-			(at 271.78 185.42 0)
+			(at 68.58 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1931,7 +1931,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 271.78 185.42 0)
+			(at 68.58 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1942,7 +1942,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 271.78 185.42 0)
+			(at 68.58 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1952,7 +1952,7 @@
 			)
 		)
 		(property "PN" "DNP"
-			(at 271.78 185.42 0)
+			(at 68.58 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1973,7 +1973,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 276.86 168.91 0)
+		(at 73.66 168.91 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1983,7 +1983,7 @@
 		(dnp no)
 		(uuid "2d2cb541-cdd4-438c-99c5-6043bf6c5755")
 		(property "Reference" "H2"
-			(at 279.4001 167.7606 0)
+			(at 76.2001 167.7606 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1995,7 +1995,7 @@
 			)
 		)
 		(property "Value" "MountingHole"
-			(at 279.4001 170.0593 0)
+			(at 76.2001 170.0593 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2007,7 +2007,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
-			(at 276.86 168.91 0)
+			(at 73.66 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2018,7 +2018,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 276.86 168.91 0)
+			(at 73.66 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2029,7 +2029,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 276.86 168.91 0)
+			(at 73.66 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2039,7 +2039,7 @@
 			)
 		)
 		(property "PN" "DNP"
-			(at 276.86 168.91 0)
+			(at 73.66 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2060,7 +2060,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 269.24 182.88 0)
+		(at 66.04 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2070,7 +2070,7 @@
 		(dnp no)
 		(uuid "2e78da51-3c08-4585-8ab4-668c98bd70e6")
 		(property "Reference" "FID2"
-			(at 271.3991 181.7306 0)
+			(at 68.1991 181.7306 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2082,7 +2082,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 271.3991 184.0293 0)
+			(at 68.1991 184.0293 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2094,7 +2094,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_0.75mm_Mask1.5mm"
-			(at 269.24 182.88 0)
+			(at 66.04 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2105,7 +2105,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 269.24 182.88 0)
+			(at 66.04 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2116,7 +2116,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 269.24 182.88 0)
+			(at 66.04 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2126,7 +2126,7 @@
 			)
 		)
 		(property "PN" "DNP"
-			(at 269.24 182.88 0)
+			(at 66.04 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2224,7 +2224,7 @@
 	)
 	(symbol
 		(lib_id "Graphic:Logo_Open_Hardware_Small")
-		(at 264.16 173.99 0)
+		(at 60.96 173.99 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2234,7 +2234,7 @@
 		(dnp no)
 		(uuid "37f38a3d-d77d-4ab6-a577-52b8d43f83c8")
 		(property "Reference" "LOGO2"
-			(at 264.16 167.005 0)
+			(at 60.96 167.005 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2245,7 +2245,7 @@
 			)
 		)
 		(property "Value" "Logo_Open_Hardware_Small"
-			(at 264.16 179.705 0)
+			(at 60.96 179.705 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2256,7 +2256,7 @@
 			)
 		)
 		(property "Footprint" "gkl_logos:oshw_small"
-			(at 264.16 173.99 0)
+			(at 60.96 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2267,7 +2267,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 264.16 173.99 0)
+			(at 60.96 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2278,7 +2278,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 264.16 173.99 0)
+			(at 60.96 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2288,7 +2288,7 @@
 			)
 		)
 		(property "PN" "DNP"
-			(at 264.16 173.99 0)
+			(at 60.96 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2309,7 +2309,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 266.7 185.42 0)
+		(at 63.5 185.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2319,7 +2319,7 @@
 		(dnp no)
 		(uuid "4447287c-10e9-498f-8486-8c60f63c4bde")
 		(property "Reference" "FID1"
-			(at 268.8591 184.2706 0)
+			(at 65.6591 184.2706 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2331,7 +2331,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 268.8591 186.5693 0)
+			(at 65.6591 186.5693 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2343,7 +2343,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_0.75mm_Mask1.5mm"
-			(at 266.7 185.42 0)
+			(at 63.5 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2354,7 +2354,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 266.7 185.42 0)
+			(at 63.5 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2365,7 +2365,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 266.7 185.42 0)
+			(at 63.5 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2375,7 +2375,7 @@
 			)
 		)
 		(property "PN" "DNP"
-			(at 266.7 185.42 0)
+			(at 63.5 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2584,7 +2584,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 281.94 185.42 0)
+		(at 78.74 185.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2594,7 +2594,7 @@
 		(dnp no)
 		(uuid "d8db450f-a123-4d00-97b4-d6f27817b710")
 		(property "Reference" "FID6"
-			(at 284.0991 184.2706 0)
+			(at 80.8991 184.2706 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2606,7 +2606,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 284.0991 186.5693 0)
+			(at 80.8991 186.5693 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2618,7 +2618,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_0.75mm_Mask1.5mm"
-			(at 281.94 185.42 0)
+			(at 78.74 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2629,7 +2629,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 281.94 185.42 0)
+			(at 78.74 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2640,7 +2640,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 281.94 185.42 0)
+			(at 78.74 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2650,7 +2650,7 @@
 			)
 		)
 		(property "PN" "DNP"
-			(at 281.94 185.42 0)
+			(at 78.74 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2748,7 +2748,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 271.78 168.91 0)
+		(at 68.58 168.91 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2758,7 +2758,7 @@
 		(dnp no)
 		(uuid "e15bc80e-586e-46f2-9a9c-fba27cf7d905")
 		(property "Reference" "H1"
-			(at 274.3201 167.7606 0)
+			(at 71.1201 167.7606 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2770,7 +2770,7 @@
 			)
 		)
 		(property "Value" "MountingHole"
-			(at 274.3201 170.0593 0)
+			(at 71.1201 170.0593 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2782,7 +2782,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
-			(at 271.78 168.91 0)
+			(at 68.58 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2793,7 +2793,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 271.78 168.91 0)
+			(at 68.58 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2804,7 +2804,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 271.78 168.91 0)
+			(at 68.58 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2814,7 +2814,7 @@
 			)
 		)
 		(property "PN" "DNP"
-			(at 271.78 168.91 0)
+			(at 68.58 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2835,7 +2835,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:Fiducial")
-		(at 276.86 185.42 0)
+		(at 73.66 185.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2845,7 +2845,7 @@
 		(dnp no)
 		(uuid "e79b3288-6c46-46d0-be19-6336f2320d69")
 		(property "Reference" "FID4"
-			(at 279.0191 184.2706 0)
+			(at 75.8191 184.2706 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2857,7 +2857,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 279.0191 186.5693 0)
+			(at 75.8191 186.5693 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2869,7 +2869,7 @@
 			)
 		)
 		(property "Footprint" "Fiducial:Fiducial_0.75mm_Mask1.5mm"
-			(at 276.86 185.42 0)
+			(at 73.66 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2880,7 +2880,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 276.86 185.42 0)
+			(at 73.66 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2891,7 +2891,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 276.86 185.42 0)
+			(at 73.66 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2901,7 +2901,7 @@
 			)
 		)
 		(property "PN" "DNP"
-			(at 276.86 185.42 0)
+			(at 73.66 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
