@@ -1,8 +1,8 @@
 # GX-85 fabrication and assembly data
 
-GX-85 Rev B, data issue 6, generated on 2026-12-23 with KiCad 10.0.6 from `gx85.kicad_pcb` and `gx85.kicad_sch` in this repository.
+GX-85 Rev B, data issue 7, 2026-12-23, generated with KiCad 10.0.6 from `gx85.kicad_pcb` and `gx85.kicad_sch` in this repository. Issue 7 corrects statements in the notes, the drawings and this file. The Gerber, drill, netlist, job, BOM and placement files are those of issue 6.
 
-Rev B is Rev A without the open-hardware gear and the three SYZYGY logos. The two are electrically identical.
+Rev B is Rev A without the open-hardware gear and the three SYZYGY logos, and with the new revision and date in both legends. The two are electrically identical.
 
 ## Ordering
 
@@ -65,7 +65,7 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 - No net is split. Every plated hole has copper on all eight layers.
 - No two nets are joined, apart from the four joints the schematic intends: the solder jumpers JP1 to JP3, closed in copper, and the net tie NT1.
-- There is no copper that belongs to no net.
+- Copper that belongs to no net: only pads. These are the fiducials FID1 to FID6, the mounting holes H1 and H2, the standoff holes of J3 to J5, and the unconnected balls G8, J1, J9, L1 and L9 of U11 and U12. The netlist lists them as N/C.
 
 **3. Checks a fabricator runs on incoming data**, made on the Gerber and drill files at 0.01 mm per pixel. The design value follows in brackets where the method resolves less than the design.
 

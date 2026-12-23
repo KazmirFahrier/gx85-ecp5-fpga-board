@@ -2,8 +2,9 @@ GX-85 FABRICATION NOTES
 =======================
 
 Board        GX-85 Rev B, 2026-12-23, derived from ButterStick r1.0a by Greg Davill
-             Rev B is Rev A without four logos on the top side. Electrically identical.
-Data issue   6, 2026-12-23
+             Rev B is Rev A without four logos on the top side, with a new revision and date
+             in the legend. Electrically identical.
+Data issue   7, 2026-12-23. Corrects texts of issue 6 only; the data files are the same.
 Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1.2)
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -204,7 +205,9 @@ should be needed.
   - The legend is already clipped at the solder mask openings. You may clip it further.
   - Do not add teardrops. Do not add copper thieving inside the board outline.
   - Marking: the board name, revision, date and origin are in the legend, on both sides.
-    Leave them unchanged. There is no logo on the board, and no copper without a net.
+    Leave them unchanged. There is no logo on the board. The only copper without a net is
+    pads, listed as N/C in the netlist: the fiducials, the mounting holes H1 and H2, the
+    standoff holes of J3 to J5, and five unconnected balls each of U11 and U12.
   - Your date code, UL mark and logo may go on the bottom legend, clear of the pads, or
     be left out. Nothing may be added in copper.
   - There is no edge plating, castellated hole, gold finger, countersink, back-drilling

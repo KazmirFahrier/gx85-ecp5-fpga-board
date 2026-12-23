@@ -144,9 +144,11 @@ By Kazmir Fahrier. The board is now **GX-85 Rev B, 2026-12-23**, data issue 6. *
 
     The symbol of the gear, LOGO2, was removed from the root sheet. It had no pins. The names of the ports ("PORT A", "PORT B", "PORTC TXR4") are unchanged.
 50. **Marking.** Both legends print "Rev B" and "2026-12-23" instead of "Rev A" and "2026-12-22". The title blocks of the board and of the 16 schematic files have revision B, the date 2026-12-23 and a notice of modification with both dates.
-51. **Copper.** The only change is on layer 1: the gear, one piece of 2.65 mm2 without a net, is gone. A refill of the zones changed nothing, because layer 1 has no plane there.
-52. **Fabrication and assembly data, issue 6,** generated again from the new board. Of the 23 Gerber, drill, netlist, job, BOM and placement files, 19 differ from issue 5 only in date and revision lines. The four others differ at the places above and nowhere else: layer 1 copper, the top solder mask and the two legends.
+51. **Copper.** The only change is on layer 1: the gear, one piece of 2.58 mm2 without a net, is gone. A refill of the zones changed nothing, because layer 1 has no plane there.
+52. **Fabrication and assembly data, issue 6,** generated again from the new board. Of the 23 Gerber, drill, netlist, job, BOM and placement files, 15 differ from issue 5 only in date and revision lines, and 4 (the netlist, the BOM and the two placement files) are identical to it. The four others differ at the places above and nowhere else: layer 1 copper, the top solder mask and the two legends.
 53. **Documents, drawings and `docs/`** follow the new revision. The number of components is 341, because LOGO2 was counted before, and the warnings of ERC and DRC for the removed logos are gone.
+
+54. **Data issue 7, 2026-12-23: texts only.** `fab/README.md`, both notes files and the drawings now name the 40 pads without a net, which the netlist lists as N/C, and say that the marking is a difference between Rev A and Rev B. The area of the gear (item 51) and the count of files (item 52) are corrected. The board, the schematic and all 23 data files are byte for byte those of issue 6.
 
 ## How the changes were checked
 

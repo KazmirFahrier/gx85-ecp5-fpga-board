@@ -2,8 +2,9 @@ GX-85 ASSEMBLY NOTES
 ====================
 
 Board        GX-85 Rev B, 2026-12-23, derived from ButterStick r1.0a by Greg Davill
-             Rev B is Rev A without four logos on the top side. Electrically identical.
-Data issue   6, 2026-12-23
+             Rev B is Rev A without four logos on the top side, with a new revision and date
+             in the legend. Electrically identical.
+Data issue   7, 2026-12-23. Corrects texts of issue 6 only; the data files are the same.
 Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1.2)
 
 
