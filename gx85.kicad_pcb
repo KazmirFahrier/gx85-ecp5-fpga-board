@@ -2552,7 +2552,7 @@
 			)
 		)
 		(path "/4e91a419-12b7-4a9c-8cf9-cebc298f06c0")
-		(sheetfile "ButterStick.kicad_sch")
+		(sheetfile "gx85.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4239,7 +4239,7 @@
 			)
 		)
 		(path "/13f59d4b-6644-4b77-b4b9-fc49247fec64")
-		(sheetfile "ButterStick.kicad_sch")
+		(sheetfile "gx85.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8641,7 +8641,7 @@
 			)
 		)
 		(path "/2d2cb541-cdd4-438c-99c5-6043bf6c5755")
-		(sheetfile "ButterStick.kicad_sch")
+		(sheetfile "gx85.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -10709,7 +10709,7 @@
 			)
 		)
 		(path "/4447287c-10e9-498f-8486-8c60f63c4bde")
-		(sheetfile "ButterStick.kicad_sch")
+		(sheetfile "gx85.kicad_sch")
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -12605,7 +12605,7 @@
 			)
 		)
 		(path "/37f38a3d-d77d-4ab6-a577-52b8d43f83c8")
-		(sheetfile "ButterStick.kicad_sch")
+		(sheetfile "gx85.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -14510,7 +14510,7 @@
 			)
 		)
 		(path "/e15bc80e-586e-46f2-9a9c-fba27cf7d905")
-		(sheetfile "ButterStick.kicad_sch")
+		(sheetfile "gx85.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -25374,7 +25374,7 @@
 			)
 		)
 		(path "/2e78da51-3c08-4585-8ab4-668c98bd70e6")
-		(sheetfile "ButterStick.kicad_sch")
+		(sheetfile "gx85.kicad_sch")
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -26792,7 +26792,7 @@
 			)
 		)
 		(path "/2be54bf6-da6b-4d30-b669-47dbb3baa1af")
-		(sheetfile "ButterStick.kicad_sch")
+		(sheetfile "gx85.kicad_sch")
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -30847,7 +30847,7 @@
 			)
 		)
 		(path "/f40dd529-0527-4035-8c96-280a1608254f")
-		(sheetfile "ButterStick.kicad_sch")
+		(sheetfile "gx85.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37215,7 +37215,7 @@
 			)
 		)
 		(path "/d8db450f-a123-4d00-97b4-d6f27817b710")
-		(sheetfile "ButterStick.kicad_sch")
+		(sheetfile "gx85.kicad_sch")
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -51829,7 +51829,7 @@
 			)
 		)
 		(path "/e79b3288-6c46-46d0-be19-6336f2320d69")
-		(sheetfile "ButterStick.kicad_sch")
+		(sheetfile "gx85.kicad_sch")
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -79961,7 +79961,7 @@
 			)
 		)
 		(path "/2143f595-751a-47db-b11c-a514f3225849")
-		(sheetfile "ButterStick.kicad_sch")
+		(sheetfile "gx85.kicad_sch")
 		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle

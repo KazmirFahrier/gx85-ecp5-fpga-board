@@ -72,7 +72,7 @@ Open `gx85.kicad_pro` with KiCad 10.0 or newer.
 
 All symbols and footprints are embedded in the schematic and board files, so the project opens and can be edited without extra libraries. The part libraries that the upstream project links to ([gsd-kicad-libs](https://github.com/gregdavill/gsd-kicad-libs) and [pretty-kicad-libs](https://github.com/esden/pretty-kicad-libs)) are not bundled. Until you add them, KiCad reports library-link warnings in ERC and DRC.
 
-The 3D view shows no body for U4, J1 to J5, CON1, D1 to D7 and X1. Their models are files of the upstream author's own library, which are not in this repository.
+The 3D view shows no body for 17 parts. The models of U4, J1 to J5, CON1, D1 to D7 and X1 are files of the upstream author's own library, which are not in this repository. U2 and U5 refer to models of the KiCad library (`QFN-48-1EP_7x7mm_P0.5mm_EP5.45x5.45mm` and `SOIJ-8_5.3x5.3mm_P1.27mm`) that KiCad 10.0.6 does not contain.
 
 ## Fabrication status
 
@@ -120,7 +120,7 @@ ERC ignores three checks. Switched on, one of them reports: 9 junctions where fo
 **Fabrication data.** Three checks, described in [fab/README.md](fab/README.md):
 
 - The nets rebuilt from the Gerber and drill files alone match the IPC-D-356 netlist: 2764 test points on 349 nets, no net split, and no two nets joined apart from the four joints the schematic intends (the closed solder jumpers JP1 to JP3 and the net tie NT1).
-- The checks a fabricator runs on incoming data (gaps, copper width, annular rings, hole and edge clearances, solder mask, legend, paste) find no error. Against the published capability table of a prototype fabricator the board is tighter than the published figure in **ten rows**: hole wall to track, pad to track, SMD pad gap, SMD pad width, solder mask web, legend size, legend to pad, and three figures of holes in pads, mainly the four small holes of U18. All ten come from the upstream layout, which was built with them. [fab/README.md](fab/README.md#against-a-published-capability-table) gives the figure and the count for each, and the fabrication notes name them as intended.
+- The checks a fabricator runs on incoming data (gaps, copper width, annular rings, hole and edge clearances, solder mask, legend, paste) find no error. Against the published capability table of a prototype fabricator the board is tighter than the published figure in **twelve rows**: hole wall to track, pad to track, spacing of tracks of the same net, SMD pad gap, SMD pad width, solder mask web, solder mask opening to track, legend size, legend to pad, and three figures of holes in pads, mainly the four small holes of U18. All twelve come from the upstream layout, which was built with them. [fab/README.md](fab/README.md#against-a-published-capability-table) gives the figure and the count for each, and the fabrication notes name them as intended.
 - Against the Gerber, drill, BOM and placement files of the upstream r1.0a production run, the data differs only where this project changed it on purpose.
 
 **Impedance.** For the stackup in the fabrication notes, the IPC-2141 formulas give 97 to 102 ohm for the differential pairs on layers 1 and 8 and 98 to 105 ohm on layers 3 and 6, for a relative permittivity of 3.9 to 4.5. The target is 100 ohm, and the notes let the fabricator trim the dielectrics, and widen the tracks within limits, on their material.
@@ -136,7 +136,7 @@ The board carries its own name and revision, and names its origin. The same text
 > 2026-12-22
 > Derived from ButterStick r1.0a by Greg Davill, CERN OHL v1.2
 
-On the top the last line is one line, above U4. On the bottom it is set in two lines. The title blocks of the board and of all 16 schematic files give the same revision (A) and date.
+On the top the last line is one line, above U4. On the bottom it is set in two lines. A module plugged into J4 hides the "GX-85" on the top; the bottom side carries the same marks. The title blocks of the board and of all 16 schematic files give the same revision (A) and date.
 
 **Removed from the board**, because the licence allows the names and logos of the original author only where its notices need them (section 6.2): the name logo "ButterStick", the revisions "r1.0a" (top) and "r1.0" (bottom) and the drawing of a butter stick on both sides of the legend; the logo "GsD" on layer 1 with its solder mask openings; and the date "2021-01-10" in the copper of layer 1. [CHANGES.md](CHANGES.md) gives the positions.
 

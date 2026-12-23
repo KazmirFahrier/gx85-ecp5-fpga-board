@@ -2,7 +2,7 @@
 
 **Source.** <https://github.com/butterstick-fpga/butterstick-hardware>, directory `hardware/ButterStick_r1.0`, commit `0694ddfa9824a07f0c6c6981186e45f80187659c` (2023-09-19). Original design by Greg Davill (GsD), CERN Open Hardware Licence v1.2.
 
-**Modified on 2026-12-22**, in three steps: the port to KiCad 10, the clean-up for fabrication, and corrections after an independent audit (section 3).
+**Modified on 2026-12-22**, in four steps: the port to KiCad 10, the clean-up for fabrication, corrections after an independent audit (section 3), and corrections after a second audit (section 4).
 
 Not modified: the circuit, component values, footprints, placement and the stack-up. The routing of every connected net is unchanged apart from one via that was moved by 0.1 mm. The legend is unchanged apart from the marks (items 15, 25 and 26).
 
@@ -81,7 +81,7 @@ The circuit, the routing, the holes, the outline, the paste, the BOM and the pla
 
     None of them had a symbol in the schematic. The open-hardware gear (LOGO2, layer 1, at (147.75, 119.5)) and the three SYZYGY logos (top legend, at (118, 101), (137.5, 91.525) and (140.275, 119.85)) were kept.
 26. **Marks of this board added** to both legends, 1.0 mm high or more with lines of 0.15 mm or more: "GX-85", "Rev A", "2026-12-22" and "Derived from ButterStick r1.0a by Greg Davill, CERN OHL v1.2". Nothing was added in copper.
-27. **Zones refilled.** The refill changed nothing: all 53 zones are identical to the previous ones, because layer 1 has no plane where the logo and the date were.
+27. **Zones refilled.** The refill changed nothing: all 52 zones and the rule area are identical to the previous ones, because layer 1 has no plane where the logo and the date were.
 28. **Title blocks** of the board and of the 16 schematic files: revision A instead of r1.0a, date 2026-12-22 instead of 2021-01-10, and a new modification notice in comment 4. Comment 3, which names the original, its author and its licence, and all other fields are unchanged.
 
 ### Fabrication and assembly data, issue 3
@@ -98,7 +98,17 @@ The circuit, the routing, the holes, the outline, the paste, the BOM and the pla
 ### Documents
 
 33. **`README.md`.** The date and extent of the modifications; the headers J6 and J7, which are not fitted, and the input voltage; the two names of the port C supply; the DRC and ERC checks that are switched off; the four intended joints between nets; the marks on the board.
-34. **`fab/README.md`.** The capability table has six more rows. It said that the board was tighter than the published limits in four rows. The number is ten.
+34. **`fab/README.md`.** The capability table has six more rows. It said that the board was tighter than the published limits in four rows. The number is twelve (the first version of this step gave ten; see item 37).
+
+## 4. Corrections after a second audit, 2026-12-22
+
+The second audit checked the result of section 3. The board stays **Rev A**: copper, solder mask, paste, legend, outline, holes, netlist, BOM and placement are unchanged. The 23 Gerber, drill, netlist, job, BOM and placement files differ from the previous issue in their date lines only.
+
+35. **Board file.** The hidden property "Sheetfile" of 12 footprints (H1, H2, R1 to R3, FID1 to FID6 and LOGO2) named the root sheet of the upstream project, `ButterStick.kicad_sch`. It now names `gx85.kicad_sch`. These 12 lines are the only change in the design files.
+36. **Fabrication notes, issue 4.** Added to section 5: the distance from solder mask openings to tracks, and the spacing of tracks of the same net. Section 6 says that the openings may be made as large as the pads. The three SYZYGY logos are named among the marks.
+37. **`fab/README.md`.** The capability table has four more rows. In two of them, solder mask opening to track and spacing of tracks of the same net, the board is tighter than the published figure. That makes twelve such rows. The two others, BGA pad and component hole to track, are met. The table says which published rows it leaves out, and the text says where the paste and outline files of the assembly archive are unpacked.
+38. **Assembly drawing and notes, issue 4.** The headers J6 and J7, which are not fitted, are crossed out.
+39. **`README.md`.** U2 and U5 added to the parts without a body in the 3D view; the number of rows; a sentence on the "GX-85" that a module in J4 hides.
 
 ## How the changes were checked
 
@@ -109,7 +119,7 @@ All checks were run with KiCad 10.0.6.
 - DRC with the zones refilled reports 0 errors, 0 unconnected items and no schematic parity issue. A second refill leaves the board file unchanged.
 - When KiCad loads and saves each schematic file and the board again, the files come out byte for byte the same.
 - The nets rebuilt from the Gerber and drill files match the IPC-D-356 netlist, and the Gerber and drill files pass the checks a fabricator runs on incoming data.
-- For section 3, all fabrication files were exported again and compared with the published ones, line by line and, where they differ, as images. The netlist is the same apart from the title-block fields.
+- For sections 3 and 4, all fabrication files were exported again and compared with the published ones, line by line and, where they differ, as images. The netlist is the same apart from the title-block fields.
 - The fabrication data was compared with the Gerber, drill, BOM and placement files of the upstream r1.0a production run.
 
 `fab/README.md` gives the results of the checks on the fabrication data.

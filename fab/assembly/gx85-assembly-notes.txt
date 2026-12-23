@@ -2,7 +2,7 @@ GX-85 ASSEMBLY NOTES
 ====================
 
 Board        GX-85 Rev A, 2026-12-22, derived from ButterStick r1.0a by Greg Davill
-Data issue   3, 2026-12-22
+Data issue   4, 2026-12-22
 Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1.2)
 
 
@@ -46,7 +46,8 @@ Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1
   - Not fitted: R10, R11, R20, R21, R24 to R29, R46, R49 and R50. They are in neither
     the BOM nor the placement files, and crossed out in the drawing.
   - Not fitted unless wanted: the pin headers J6 (JTAG, 1 x 6) and J7 (external power,
-    1 x 2), 2.54 mm pitch, top side. They are in neither the BOM nor the placement files.
+    1 x 2), 2.54 mm pitch, top side. They are in neither the BOM nor the placement files, and
+    crossed out in the drawing.
   - No part: test points TP1 and TP5 to TP11, solder jumpers JP1 to JP3 (closed in
     copper), net tie NT1, mounting holes H1 and H2.
 

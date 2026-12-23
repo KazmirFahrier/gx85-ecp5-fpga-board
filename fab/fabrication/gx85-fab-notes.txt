@@ -2,7 +2,7 @@ GX-85 FABRICATION NOTES
 =======================
 
 Board        GX-85 Rev A, 2026-12-22, derived from ButterStick r1.0a by Greg Davill
-Data issue   3, 2026-12-22
+Data issue   4, 2026-12-22
 Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1.2)
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -171,6 +171,13 @@ should be needed.
   - Pad gap of 0.10 mm in the eight SOT-563 regulators U6 to U10 and U13 to U15. As
     drawn, the solder mask web between those pads is 0.03 mm, 32 webs in all (20 on the
     top, 12 on the bottom): remove them. All other mask webs are 0.10 mm or wider.
+  - Solder mask opening to a track of another net: from 0.055 mm, because the openings are
+    drawn 0.035 mm larger than the pads and tracks pass pads at 0.09 mm or more, for
+    example at U3. 81 pairs of pad and track are closer than 0.09 mm in this sense. If you
+    need 0.09 mm, make the openings as large as the pads (section 6).
+  - Gaps between neighbouring tracks of the same net: from 0.089 mm, on 49 signal nets,
+    most of them in the length-matching meanders of the memory nets on layers 1, 3, 6
+    and 8. They are intended: do not close or widen them.
   - Pads 0.20 mm wide: the seven pads of U3 and pads 3 to 6 and 9 to 12 of U18.
   - The +3V3 plane on layer 4 has one neck 0.087 mm wide. Every other neck in the copper
     areas is 0.089 mm or wider.
@@ -187,15 +194,17 @@ should be needed.
     plating is free, because the holes are filled.
   - Unused inner-layer pads of vias may be removed.
   - Solder mask openings are drawn 0.035 mm larger than the pads on each side. You may
-    resize them for your registration, as long as tracks next to pads stay covered.
+    resize them for your registration, down to the size of the pads, as long as tracks
+    next to pads stay covered.
     Mask webs narrower than your minimum may be removed.
   - Do not open the solder mask over vias. Vias inside pads are plated over, flush with
     the pad.
   - The legend is already clipped at the solder mask openings. You may clip it further.
   - Do not add teardrops. Do not add copper thieving inside the board outline.
   - Marking: the board name, revision, date and origin are in the legend, on both sides.
-    Leave them unchanged. The gear on layer 1 is a logo in copper with an opening in the
-    solder mask. It belongs to no net.
+    Leave them unchanged. Two kinds of third-party marks are on the board on purpose: the
+    open-hardware gear on layer 1, a logo in copper with an opening in the solder mask
+    that belongs to no net, and three SYZYGY logos in the top legend at J3, J4 and J5.
   - Your date code, UL mark and logo may go on the bottom legend, clear of the pads, or
     be left out. Nothing may be added in copper.
   - There is no edge plating, castellated hole, gold finger, countersink, back-drilling
