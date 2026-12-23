@@ -2,15 +2,15 @@
 
 **Source.** <https://github.com/butterstick-fpga/butterstick-hardware>, directory `hardware/ButterStick_r1.0`, commit `0694ddfa9824a07f0c6c6981186e45f80187659c` (2023-09-19). Original design by Greg Davill (GsD), CERN Open Hardware Licence v1.2.
 
-**Modified on 2026-12-22**, in two steps: the port to KiCad 10, and the clean-up for fabrication.
+**Modified on 2026-12-22**, in three steps: the port to KiCad 10, the clean-up for fabrication, and corrections after an independent audit (section 3).
 
-Not modified: the circuit, component values, footprints, placement and the stack-up. The routing of every connected net is unchanged apart from one via that was moved by 0.1 mm. The legend artwork is unchanged apart from the outline width of the logo fills.
+Not modified: the circuit, component values, footprints, placement and the stack-up. The routing of every connected net is unchanged apart from one via that was moved by 0.1 mm. The legend is unchanged apart from the marks (items 15, 25 and 26).
 
 ## 1. Port to KiCad 10
 
 1. **Project renamed.** `ButterStick.kicad_pro`, `ButterStick.kicad_sch` and `ButterStick.kicad_pcb` became `gx85.kicad_pro`, `gx85.kicad_sch` and `gx85.kicad_pcb`. The sub-sheet file names are unchanged.
 2. **File format.** The 16 schematic files and the board were converted from the KiCad 6 format to the KiCad 10 format (schematic version 20260306, board version 20260206). KiCad 6 kept the reference designators, unit assignments and page numbers of the whole hierarchy in the root schematic. They were carried over into the sheet files: 588 symbol instances on 18 sheets. The 8 bus aliases moved from the root schematic to the project file.
-3. **Title blocks.** In every sheet and in the board the title is now "GX-85", the company field is removed, and comments 3 and 4 carry the origin and the modification notice. Date, revision and the other comments are as upstream.
+3. **Title blocks.** In every sheet and in the board the title is now "GX-85", the company field is removed, and comments 3 and 4 carry the origin and the modification notice. Date, revision and the other comments were left as upstream in this step. Item 28 changes them.
 4. **Board net names.** 83 automatically named nets, on 175 pads, were renamed to the names KiCad 10 derives from the schematic, for example `Net-(J1-PadA5)` to `Net-(J1-CC1)`. This is what "Update PCB from Schematic" does.
 5. **Project settings.** `gx85.kicad_pro` is a new KiCad 10 project file with ERC and DRC severities, board minimums and the default net class.
 6. **Not carried over.** The empty, unused sheet file `TestPonts.kicad_sch`. The project library tables, which point at git submodules of the upstream repository. Everything outside `hardware/ButterStick_r1.0`: older revisions, documentation and mechanical files.
@@ -56,6 +56,50 @@ Not modified: the circuit, component values, footprints, placement and the stack
 22. **Rule file rewritten, four rules.** An annular ring of 0.1 mm on every plated hole, through vias only, and two clearances for the non-plated holes: 0.2 mm to any copper and 0.25 mm to zone fills. The earlier rule file repeated the board minimums as unconditional rules. An unconditional clearance rule takes priority over the clearances set on the zones, so a refill would have shrunk every plane clearance to the 0.089 mm minimum.
 23. **Fabrication data added** in `fab/`: two archives ready to send, with their contents unpacked beside them.
 
+## 3. Corrections after an audit, 2026-12-22
+
+An independent audit of the published files found no defect in the circuit, the copper or the drill data. It found errors and gaps in the documents and in the assembly drawing, and that the board still carried the name and logos of the original. This step corrects both. The board is now **GX-85 Rev A, 2026-12-22**.
+
+The circuit, the routing, the holes, the outline, the paste, the BOM and the placement are unchanged. Of the 23 Gerber, drill, netlist, job, BOM and placement files, 19 differ from the previous issue only in their date and revision lines. The four others differ at the marks and nowhere else: both legends, layer 1 copper and the top solder mask.
+
+### Board and schematic
+
+24. **18 references to 3D models removed** from `gx85.kicad_pcb`: J1 to J5, CON1, D1 to D7, SW1, SW2, U4, X1 and Y1. They were inherited from upstream and pointed at files in a home directory of the upstream author's computer, which are not in this repository. One more reference, `${KIPRJMOD}/3d/JD1-0001NL.step` at CON1, is relative to the project and names a file that is not here either. It was left in place.
+
+25. **Upstream marks removed.** Positions are in mm on the KiCad sheet.
+
+    | Mark | Object | Layer | Position |
+    |---|---|---|---|
+    | "ButterStick", name logo | footprint `logo_name` | top legend | (142.775, 93.775) |
+    | "r1.0a" | text | top legend | (151.2, 93.35) |
+    | Butter stick with the word "BUTTER" | footprint `logo` | top legend | (160.5, 91.8) |
+    | "ButterStick", name logo | footprint `logo_name` | bottom legend | (145.325, 92.975) |
+    | "r1.0" | text | bottom legend | (137.075, 92.2) |
+    | Butter stick with the word "BUTTER" | footprint `logo` | bottom legend | (129.3, 92.525) |
+    | "GsD" | footprint `gsd_logo_small` (LOGO1) | layer 1 copper and top solder mask | (184.1, 89.6) |
+    | "2021-01-10" | text | layer 1 copper | (119.75, 82.85) |
+
+    None of them had a symbol in the schematic. The open-hardware gear (LOGO2, layer 1, at (147.75, 119.5)) and the three SYZYGY logos (top legend, at (118, 101), (137.5, 91.525) and (140.275, 119.85)) were kept.
+26. **Marks of this board added** to both legends, 1.0 mm high or more with lines of 0.15 mm or more: "GX-85", "Rev A", "2026-12-22" and "Derived from ButterStick r1.0a by Greg Davill, CERN OHL v1.2". Nothing was added in copper.
+27. **Zones refilled.** The refill changed nothing: all 53 zones are identical to the previous ones, because layer 1 has no plane where the logo and the date were.
+28. **Title blocks** of the board and of the 16 schematic files: revision A instead of r1.0a, date 2026-12-22 instead of 2021-01-10, and a new modification notice in comment 4. Comment 3, which names the original, its author and its licence, and all other fields are unchanged.
+
+### Fabrication and assembly data, issue 3
+
+29. **Fabrication notes.**
+    - Added to section 5: the four holes of U18, which are to be made as vias, with their ring and their distance to the inner copper; the two places where holes are closer than 0.45 mm; the 0.20 mm pads of U3 and U18; the 0.087 mm neck in the +3V3 plane; the distance from legend to pad; the marks; the number of narrow mask webs.
+    - The drill for the filled holes is now fixed at 0.20 mm. The earlier choice of up to 0.25 mm contradicted the stated ring and hole distances. For the same reason the controlled-impedance tracks may only be made wider, and only where gaps of 0.089 mm remain.
+    - The difference between the board size, 80.0 x 49.0 mm, and the size in the job file, 80.1 x 49.1 mm, is explained: the job file adds the width of the outline line.
+    - The smallest solder mask web outside the SOT-563 parts is given as 0.10 mm, not 0.08 mm.
+30. **Fabrication drawing.** The hole tables under the two drill maps are set with separate rows and state the use of each size. In the earlier drawing the rows touched.
+31. **Assembly drawing.** Pin 1 is marked on U3, U4, U18, D1 to D7 and X1, which were plain boxes before.
+32. **Assembly notes.** A new section 6 explains the marks for pin 1 and polarity in the drawing and on the legend. The notes also mention the shell tabs of J1.
+
+### Documents
+
+33. **`README.md`.** The date and extent of the modifications; the headers J6 and J7, which are not fitted, and the input voltage; the two names of the port C supply; the DRC and ERC checks that are switched off; the four intended joints between nets; the marks on the board.
+34. **`fab/README.md`.** The capability table has six more rows. It said that the board was tighter than the published limits in four rows. The number is ten.
+
 ## How the changes were checked
 
 All checks were run with KiCad 10.0.6.
@@ -65,9 +109,10 @@ All checks were run with KiCad 10.0.6.
 - DRC with the zones refilled reports 0 errors, 0 unconnected items and no schematic parity issue. A second refill leaves the board file unchanged.
 - When KiCad loads and saves each schematic file and the board again, the files come out byte for byte the same.
 - The nets rebuilt from the Gerber and drill files match the IPC-D-356 netlist, and the Gerber and drill files pass the checks a fabricator runs on incoming data.
+- For section 3, all fabrication files were exported again and compared with the published ones, line by line and, where they differ, as images. The netlist is the same apart from the title-block fields.
 - The fabrication data was compared with the Gerber, drill, BOM and placement files of the upstream r1.0a production run.
 
-`fab/README.md` gives the results of the last two checks.
+`fab/README.md` gives the results of the checks on the fabrication data.
 
 ## Note for anyone repeating the conversion
 

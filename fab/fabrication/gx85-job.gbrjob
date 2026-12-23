@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.6"
     },
-    "CreationDate": "2026-12-22T17:56:06-05:00"
+    "CreationDate": "2026-12-22T21:58:46-05:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "gx85",
       "GUID": "67783835-2e6b-4696-9361-645f70636258",
-      "Revision": "r1.0a"
+      "Revision": "A"
     },
     "Size": {
       "X": 80.1,

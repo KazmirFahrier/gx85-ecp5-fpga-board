@@ -1,6 +1,6 @@
 # GX-85 fabrication and assembly data
 
-Data issue 2, generated on 2026-12-22 with KiCad 10.0.6 from `gx85.kicad_pcb` and `gx85.kicad_sch` in this repository.
+GX-85 Rev A, data issue 3, generated on 2026-12-22 with KiCad 10.0.6 from `gx85.kicad_pcb` and `gx85.kicad_sch` in this repository.
 
 ## Ordering
 
@@ -11,12 +11,12 @@ On the order form, choose:
 | Option | Value |
 |---|---|
 | Layers | 8 |
-| Size | 80 mm x 49 mm |
+| Size | 80 mm x 49 mm (the job file says 80.1 x 49.1 mm because it adds the 0.1 mm width of the outline line) |
 | Thickness | 1.6 mm |
 | Material | FR-4, Tg 170 |
 | Copper | 1 oz outer, 1 oz inner |
 | Smallest track and gap | 0.089 mm (3.5 mil) |
-| Smallest hole | 0.2 mm |
+| Smallest hole | 0.2 mm, in a 0.4 mm pad |
 | Via process | Epoxy filled and capped (via in pad) |
 | Surface finish | ENIG |
 | Solder mask, legend | Blue, white |
@@ -43,48 +43,48 @@ The two folders hold the files of the two archives, unpacked.
 | `fabrication/gx85.d356` | IPC-D-356 netlist for the electrical test |
 | `fabrication/gx85-job.gbrjob` | Gerber job file: layer list and stackup |
 | `fabrication/gx85-fab-notes.txt` | **Fabrication notes**: requirements, stackup, impedance, holes, answers to the usual questions |
-| `fabrication/gx85-fab-drawing.pdf` | The notes and the drill maps as a drawing |
+| `fabrication/gx85-fab-drawing.pdf` | The notes and the drill maps, with a hole table, as a drawing |
 | `assembly/gx85-bom.csv` | Bill of materials: 57 lines, 306 parts, each with a manufacturer part number |
 | `assembly/gx85-top-pos.csv`, `gx85-bottom-pos.csv` | Component placement |
-| `assembly/gx85-assembly-notes.txt` | Assembly notes |
-| `assembly/gx85-assembly-drawing.pdf` | Reference designators, top and bottom, and the notes |
+| `assembly/gx85-assembly-notes.txt` | Assembly notes, with a list of the pin 1 and polarity marks |
+| `assembly/gx85-assembly-drawing.pdf` | Reference designators and pin 1 marks, top and bottom, and the notes |
 
 The Gerber files are RS-274X in mm. Their attributes are written as comments, so the files hold no X2 commands and load in any CAM system. Slots are G85 commands in the drill file. Gerber, drill and placement files share one origin, the top left corner of the board.
 
 ## How the data was checked
 
-**1. Design rules.** KiCad 10.0.6 with the zones refilled: 0 errors, 0 unconnected items, no difference between board and schematic. A second refill leaves the board file unchanged. The 77 warnings are listed in the [main README](../README.md).
+**1. Design rules.** KiCad 10.0.6 with the zones refilled: 0 errors, 0 unconnected items, no difference between board and schematic. A second refill leaves the board file unchanged. The 76 warnings, and the checks that are switched off, are listed in the [main README](../README.md).
 
 **2. The Gerber files carry the netlist.** The nets were rebuilt from the eight copper Gerber files and the plated drill file alone, with a Gerber reader that is independent of KiCad, and compared with the IPC-D-356 netlist: 2764 test points on 349 nets.
 
 - No net is split. Every plated hole has copper on all eight layers.
 - No two nets are joined, apart from the four joints the schematic intends: the solder jumpers JP1 to JP3, closed in copper, and the net tie NT1.
-- Copper that belongs to no net: the two logos and the date on layer 1.
+- Copper that belongs to no net: the open-hardware gear on layer 1, one piece of 2.65 mm2.
 
 **3. Checks a fabricator runs on incoming data**, made on the Gerber and drill files at 0.01 mm per pixel. The design value follows in brackets where the method resolves less than the design.
 
 | Check | Result |
 |---|---|
 | Gap between different nets | None under 0.065 mm (design minimum 0.089 mm; the method resolves 0.02 mm) |
-| Copper width | Nothing narrower than 0.07 mm. No stroke thinner than 0.089 mm in the copper files |
+| Copper width | Nothing narrower than 0.07 mm. No stroke thinner than 0.089 mm in the copper files. The narrowest neck in a plane is 0.087 mm (+3V3, layer 4; from KiCad) |
 | Annular ring | 0.09 mm or more on every plated hole, on all eight layers (design 0.10 mm) |
 | Hole wall to copper of another net | 0.18 mm or more (design 0.19 mm) |
 | Non-plated hole to copper | 0.19 mm or more (design 0.20 mm) |
 | Hole to hole, wall to wall | 0.30 mm or more |
 | Copper to board edge | None closer than 0.19 mm (design 0.20 mm) |
-| Solder mask | No opening exposes two nets. The only webs under 0.09 mm are the 32 between the pads of the eight SOT-563 regulators |
+| Solder mask | No opening exposes two nets. The only webs under 0.125 mm are the 32 between the pads of the eight SOT-563 regulators |
 | Legend | No legend on a mask opening or outside the board. No line thinner than 0.12 mm |
 | Paste | Every aperture lies on copper, inside a mask opening |
 
 **4. Plot variants.** The same board plotted without aperture macros gives the same image on all 15 layers. Plotted with X2 attributes it gives the same drawing commands, line for line.
 
-**5. Against the data the original boards were built from**, the Gerber, drill, BOM and placement files of the upstream r1.0a production run (`ButterStick_gerbers_2021-01-10_22-45-55.zip`). The Gerber layers were compared as images at 40 pixels per mm.
+**5. Against the data the original boards were built from**, the Gerber, drill, BOM and placement files of the upstream r1.0a production run (`ButterStick_gerbers_2021-01-10_22-45-55.zip`). The Gerber layers were compared as images at 40 pixels per mm. The comparison was made with data issue 2. Issue 3 differs from issue 2 only by the marks (points 9 and 10 below).
 
 | Data | Result |
 |---|---|
 | Outline | Identical |
-| Legend, solder mask, paste | No difference larger than 0.05 mm |
-| Copper layers 1, 3, 6 and 8 | Identical apart from the removed vias and stubs and the moved via |
+| Legend, solder mask, paste | No difference larger than 0.05 mm, apart from the marks |
+| Copper layers 1, 3, 6 and 8 | Identical apart from the removed vias and stubs, the moved via and, on layer 1, the marks |
 | Copper layers 2, 4, 5 and 7 | Every difference is one of those listed in the next section |
 | Plated holes | 1202 of the 1215 production holes at the same position and size. The others are the 12 removed vias and the moved via |
 | Slots and non-plated holes | Identical |
@@ -93,15 +93,18 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 ## Against a published capability table
 
-The limits are those JLCPCB publishes for multilayer boards ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities), read on 2026-12-22). They are typical of the fabricators that offer filled vias on prototype orders. The GX-85 figures are exact, from KiCad's rule checker.
+The limits are those JLCPCB publishes for multilayer boards ([capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities), read on 2026-12-22). They are typical of the fabricators that offer filled vias on prototype orders. The GX-85 figures are exact, from KiCad's rule checker and the design data. Only the distance from legend to pad is measured on images of the Gerber files, at 0.01 mm per pixel. Figures in bold are tighter than the published limit.
 
 | Feature | Published limit | GX-85 |
 |---|---|---|
 | Layers, thickness | up to 32 layers, 1.6 mm standard | 8 layers, 1.6 mm |
-| Track and gap, 1 oz | 0.09 mm (3.5 mil) | 0.089 mm |
+| Track and gap, 1 oz | 0.09 mm (3.5 mil) | 0.0889 mm (3.5 mil) |
 | Via hole and pad | hole 0.15 mm or more, pad 0.1 mm larger than the hole | 0.20 mm hole in a 0.40 or 0.45 mm pad |
 | Filled and capped vias | holes of 0.15 to 0.55 mm | 0.20 mm |
 | Via hole to hole | 0.2 mm | 0.30 mm or more |
+| Pad hole to any other hole | 0.45 mm | 0.45 mm or more, except **0.300 mm at one place**, pad 8 of U18 to a via of the same net (+5V), and **0.346 mm at one place**, a peg hole of J5 to a +2V5 via |
+| Ring of component holes | 0.15 mm | 0.20 mm or more, except **0.10 mm at the four holes of U18** |
+| Component hole to inner copper | 0.30 mm | 0.30 mm or more, except the four holes of U18: **0.20 mm on layers 2, 4 and 7** and **0.25 mm on layer 5** |
 | Hole wall to copper of another net | 0.2 mm | 0.20 mm or more, except **0.19 mm at 51 places** where a track passes a via |
 | Non-plated hole to copper | 0.2 mm | 0.20 mm or more |
 | Smallest non-plated hole | 0.5 mm | 0.65 mm |
@@ -109,10 +112,18 @@ The limits are those JLCPCB publishes for multilayer boards ([capabilities page]
 | Copper to routed edge | 0.2 mm | 0.20 mm or more |
 | Pad to track | 0.1 mm, 0.09 mm at BGA pads | 0.10 mm or more, except **0.089 to 0.098 mm at 18 places** away from the BGAs |
 | SMD pad to pad | 0.15 mm | 0.15 mm or more, except **0.10 mm inside the eight SOT-563 footprints** |
+| Smallest SMD pad | 0.25 x 0.25 mm | 0.25 mm or wider, except **0.20 mm at 15 pads**: all seven of U3 and eight of U18 |
+| Solder mask web | 0.10 mm | 0.10 mm or more, except **0.03 mm at 32 places** inside the eight SOT-563 footprints |
+| Legend to pad | 0.15 mm | **from 0.07 mm** beside many small parts and test points; clear of every mask opening |
 | Legend | lines 0.15 mm, text 1.0 mm high | **lines from 0.12 mm, 15 labels 0.8 mm high** |
 | Impedance | +/- 10 % | 100 ohm differential +/- 10 % |
 
-The four items in bold are slightly tighter than the published figure: by 0.01 mm for the hole and pad clearances, by the footprint's own pad gap for the regulators. They are part of the upstream layout, and the original boards were built with them. The fabrication notes list them as intended, so that they do not come back as questions.
+Ten rows have a figure in bold. All ten come from the upstream layout, and the original boards were built with them. The fabrication notes list them as intended, so that they do not come back as questions.
+
+- **Three rows concern the small holes of U18** (ring, inner copper, hole to hole). These four holes are 0.20 mm wide, lie inside the solder pads 1, 2, 7 and 8 and take no lead. They are vias in function, but KiCad writes them to the drill file as component holes, so a check of the data applies the limits for component holes. The notes tell the fabricator to make them as vias. By the limits for vias (hole to hole 0.2 mm, hole to copper 0.2 mm, pad 0.1 mm larger than the hole) they pass.
+- **The hole of J5** is 0.346 mm from the via that this project moved away from it. In the upstream layout the distance was 0.290 mm.
+- **The 32 mask webs** cannot be printed. The notes ask the fabricator to remove them, so that each row of SOT-563 pads shares one opening.
+- The hole wall and the pad to track gap miss their limits by about 0.01 mm.
 
 ## Differences from the upstream production data
 
@@ -124,6 +135,8 @@ The four items in bold are slightly tighter than the published figure: by 0.01 m
 6. **A copper neck 0.013 mm wide on layer 5 was removed.** The production data has the same neck.
 7. **The planes were refilled by KiCad 10.** Nine small spots on layers 4 and 5 differ in shape, 0.25 mm2 in total. No connection was added or removed.
 8. **The filled logos are plotted without an outline stroke.** In the production data each fill also had a 0.01 mm outline.
+9. **The upstream marks were removed**: the name logo, the revision and the butter drawing from both legends, the "GsD" logo from layer 1 and the top solder mask, and the date from layer 1. Nothing took their place: layer 1 has no plane there.
+10. **The marks of this board were added** to both legends: name, revision, date and origin.
 
 The files differ in form as well: this data uses the board corner as origin and G85 slots. The production files used the sheet coordinates and routed slots, mirrored the X of bottom-side parts in the placement file, and listed the logos, the unfitted resistors and the two headers there.
 

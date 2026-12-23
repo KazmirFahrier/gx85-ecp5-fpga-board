@@ -1,8 +1,8 @@
 GX-85 ASSEMBLY NOTES
 ====================
 
-Board        GX-85, layout revision r1.0a
-Data issue   2, 2026-12-22
+Board        GX-85 Rev A, 2026-12-22, derived from ButterStick r1.0a by Greg Davill
+Data issue   3, 2026-12-22
 Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1.2)
 
 
@@ -30,7 +30,7 @@ Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1
   the top side: the X of bottom-side parts is not mirrored.
   Rotations are as KiCad reports them, the same convention as in the placement files
   of the upstream production run. Check the orientation of polarised parts against the
-  drawing and the legend.
+  drawing. Section 6 says how pin 1 is marked in the drawing and on the board.
   The two files list the 306 parts of the BOM and the six fiducials.
 
 
@@ -41,7 +41,8 @@ Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1
   - Both sides carry surface-mount parts: 116 parts on the top, 190 on the bottom.
   - BGAs, all on the top side, 0.8 mm pitch: U4 (381 balls), U11 and U12 (96 balls each).
     The vias in their pads are filled and plated over.
-  - One through-hole part is fitted: the Ethernet jack CON1, top side.
+  - One through-hole part is fitted: the Ethernet jack CON1, top side. The USB-C connector
+    J1 is a surface-mount part whose four shell tabs go into plated slots.
   - Not fitted: R10, R11, R20, R21, R24 to R29, R46, R49 and R50. They are in neither
     the BOM nor the placement files, and crossed out in the drawing.
   - Not fitted unless wanted: the pin headers J6 (JTAG, 1 x 6) and J7 (external power,
@@ -63,3 +64,41 @@ Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1
   repository under hardware/ButterStick_r1.0/Production/ECN/ECN_001): U18 is left out
   and a 0603 zero-ohm resistor (Yageo RC0603JR-130RL) is soldered across its pads so that
   it joins pins 1, 2, 7 and 8. This BOM lists the part of the schematic, TPS2121RUXR.
+
+
+6. PIN 1 AND POLARITY
+
+  The legend has no reference designators. Find the part in the drawing, then compare the
+  marks. Bottom-side parts are drawn as seen from the bottom.
+
+  In the assembly drawing:
+
+    - U3, U4, U18, D1 to D7 and X1: a FILLED BLACK CORNER of the dashed outline marks pin 1.
+    - All other ICs, the transistors Q1 to Q4 and the oscillator Y1: a CUT CORNER of the
+      outline marks pin 1.
+    - C165: the plus sign and the two cut corners mark the positive side.
+    - Resistors, the other capacitors, inductors, ferrite beads and the buttons SW1 and SW2
+      have no orientation.
+
+  On the board (legend):
+
+    U4            cut corner of the printed square: the corner of ball A1. The package has
+                  no ball at A1 itself, nor at the other three corners.
+    U11, U12      second, small angle outside one corner: ball A1
+    D1 to D7      small circle next to pin 1, the common anode
+    U18           small circle outside the corner of pin 1
+    X1            small wedge on the edge between pins 1 and 2. Its high end points to pin 1.
+    Y1            printed angle around the corner of pin 1
+    U1            three corners are angles. The corner with a single short line is pin 1.
+    U2            the same
+    U5            the printed line that runs on past the pins, at pin 1
+    U6 to U10, U13 to U15, U19, Q1 to Q3
+                  two parallel lines. The longer one runs on past pin 1.
+    U16, U17      two parallel lines. The shorter one leaves pin 1 free.
+    Q4            the longer line ends at pin 1 of the package (a source pin)
+    C165          plus sign and two cut corners: positive side
+    U3            NO MARK ON THE BOARD. Use the drawing. The footprint has four pads on the
+                  side of pin 1 and three on the other, so the part fits one way only.
+
+  The locating pegs of J1, J3, J4, J5 and CON1 allow one orientation only. The microSD
+  socket J2 opens towards the edge of the board.

@@ -1,8 +1,8 @@
 GX-85 FABRICATION NOTES
 =======================
 
-Board        GX-85, layout revision r1.0a
-Data issue   2, 2026-12-22
+Board        GX-85 Rev A, 2026-12-22, derived from ButterStick r1.0a by Greg Davill
+Data issue   3, 2026-12-22
 Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1.2)
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -12,13 +12,15 @@ should be needed.
 
 1. REQUIREMENTS
 
-  Outline               80.0 x 49.0 mm, corners rounded with a 3.0 mm radius, routed
+  Outline               80.0 x 49.0 mm, corners rounded with a 3.0 mm radius, routed.
+                        Measured on the centre of the outline line. The job file says
+                        80.1 x 49.1 mm because it adds the 0.1 mm width of that line.
   Copper layers         8
   Finished thickness    1.6 mm +/- 10 %
   Base material         FR-4, Tg 170 C or higher (Shengyi S1000-2 or equivalent)
   Finished copper       35 um (1 oz) on all eight layers
   Smallest track / gap  0.089 mm / 0.089 mm (3.5 mil)
-  Smallest hole         0.20 mm, in a 0.40 mm pad
+  Smallest hole         0.20 mm drill, in a 0.40 mm pad
   Vias                  through vias only
   VIA TREATMENT         ALL 0.20 mm HOLES: FILLED WITH RESIN, CAPPED AND PLATED OVER
                         (via in pad, IPC-4761 type VII). The board has vias inside
@@ -65,11 +67,14 @@ should be needed.
   the mask files show the openings. File attributes are written as comments (G04), so
   the files contain no X2 commands.
   Drill files: Excellon, millimetres, decimal point, absolute coordinates. Slots are G85
-  commands. Sizes are finished sizes.
+  commands. Sizes are finished sizes, except for the 0.20 mm holes: these are filled, and
+  0.20 mm is the size of the drill (see section 6).
   All files share one origin, the top left corner of the board. X runs to the right and
   Y upwards, so the board lies between X 0 and 80 and between Y -49 and 0.
   The Gerber and drill files are the master. If the netlist, the job file or the drawing
-  disagrees with them, please ask.
+  disagrees with them, please ask. Two differences are known and need no question: the
+  board size in the job file (section 1) and the four 0.20 mm holes of U18, which the drill
+  file lists as component holes (section 5).
 
 
 3. STACKUP AND IMPEDANCE
@@ -101,16 +106,19 @@ should be needed.
     Layer 6   track 0.089 mm, gap 0.161 mm   reference: layers 7 and 5
     Layer 8   track 0.089 mm, gap 0.161 mm   reference: layer 7
 
-  To meet the impedance on your material you may change the width of these tracks by up
-  to 0.015 mm and the thickness of the dielectrics by up to 10 %, without asking. Keep
-  the finished thickness within its tolerance.
+  To meet the impedance on your material you may change the thickness of the dielectrics by
+  up to 10 %, and make these tracks wider by up to 0.015 mm, without asking. Two limits
+  stay: no track narrower than 0.089 mm, and no gap between different nets under 0.089 mm.
+  Where section 5 names a gap of 0.089 mm or a hole wall at 0.19 mm, leave the track as it
+  is. Keep the finished thickness within its tolerance.
 
 
 4. HOLES
 
   Plated, file gx85-PTH.drl:
 
-    0.20 mm     1155   1151 vias and 4 holes in the pads of U18. Filled, capped, plated over.
+    0.20 mm     1155   1151 vias and 4 holes in the pads of U18, all to be made as vias:
+                       filled, capped, plated over
     0.50 mm       16   stitching holes in the pads of the mounting holes H1 and H2
     0.60 mm        4   slots for the shell of the USB-C connector J1, see below
     0.80 mm       10   Ethernet jack CON1
@@ -150,24 +158,44 @@ should be needed.
     0.20 mm or more from every hole wall.
   - Annular ring: 0.10 mm on the 0.40 mm via pads (531 vias and the four holes of U18),
     0.125 mm on the 0.45 mm via pads (620 vias).
+  - The four 0.20 mm holes of U18 are vias, although the drill file lists them as component
+    holes (tool T2). They lie inside the solder pads 1, 2, 7 and 8 of U18 on the bottom, at
+    (57.60, -30.15), (58.30, -30.15), (57.60, -30.95) and (58.30, -30.95), and no lead goes
+    into them. Make them like the other 0.20 mm holes: filled, capped and plated over.
+    Their figures are those of a via: ring 0.10 mm, hole wall to the planes on layers 2, 4
+    and 7 0.20 mm, to the plane on layer 5 0.25 mm.
+  - Hole to hole, wall to wall: 0.300 mm between the hole in pad 8 of U18 at (58.30, -30.15)
+    and a via of the same net at (58.30, -29.65), and 0.346 mm between the non-plated hole
+    of J5 at (26.93, -41.33) and a via at (27.50, -42.10). Every other component hole is
+    0.45 mm or more from the next hole, every via 0.30 mm or more.
   - Pad gap of 0.10 mm in the eight SOT-563 regulators U6 to U10 and U13 to U15. As
-    drawn, the solder mask web between those pads is 0.03 mm: remove it. All other mask
-    webs are 0.08 mm or wider.
-  - Legend: lines are 0.12 mm or wider and fifteen labels are 0.8 mm high. The logos
-    have finer detail. Print as drawn; loss of fine detail in the logos is accepted.
+    drawn, the solder mask web between those pads is 0.03 mm, 32 webs in all (20 on the
+    top, 12 on the bottom): remove them. All other mask webs are 0.10 mm or wider.
+  - Pads 0.20 mm wide: the seven pads of U3 and pads 3 to 6 and 9 to 12 of U18.
+  - The +3V3 plane on layer 4 has one neck 0.087 mm wide. Every other neck in the copper
+    areas is 0.089 mm or wider.
+  - Legend: lines are 0.12 mm or wider and fifteen labels are 0.8 mm high.
+    Print as drawn.
+    Legend lines run as close as 0.07 mm to a pad. They are clear of every solder mask
+    opening. If your process needs more, clip them.
 
 
 6. ANSWERS TO THE USUAL QUESTIONS
 
-  - Drill size for the filled 0.20 mm holes: your choice between 0.20 and 0.25 mm.
+  - Drill size for the filled 0.20 mm holes: 0.20 mm. A larger drill would take the ring
+    under 0.10 mm and the hole wall under 0.19 mm from the next track. The diameter after
+    plating is free, because the holes are filled.
   - Unused inner-layer pads of vias may be removed.
   - Solder mask openings are drawn 0.035 mm larger than the pads on each side. You may
     resize them for your registration, as long as tracks next to pads stay covered.
     Mask webs narrower than your minimum may be removed.
   - Do not open the solder mask over vias. Vias inside pads are plated over, flush with
     the pad.
-  - The legend is already clipped at the solder mask openings.
+  - The legend is already clipped at the solder mask openings. You may clip it further.
   - Do not add teardrops. Do not add copper thieving inside the board outline.
+  - Marking: the board name, revision, date and origin are in the legend, on both sides.
+    Leave them unchanged. The gear on layer 1 is a logo in copper with an opening in the
+    solder mask. It belongs to no net.
   - Your date code, UL mark and logo may go on the bottom legend, clear of the pads, or
     be left out. Nothing may be added in copper.
   - There is no edge plating, castellated hole, gold finger, countersink, back-drilling
