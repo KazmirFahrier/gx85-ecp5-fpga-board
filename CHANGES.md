@@ -2,9 +2,9 @@
 
 **Source.** <https://github.com/butterstick-fpga/butterstick-hardware>, directory `hardware/ButterStick_r1.0`, commit `0694ddfa9824a07f0c6c6981186e45f80187659c` (2023-09-19). Original design by Greg Davill (GsD), CERN Open Hardware Licence v1.2.
 
-**Modified by Kazmir Fahrier on 2026-12-22**, in six steps: the port to KiCad 10, the clean-up for fabrication, corrections after an independent audit (section 3), corrections after a second audit (section 4), corrections after a review of the documents (section 5), and last corrections to the root sheet and the documents (section 6).
+**Modified by Kazmir Fahrier on 2026-12-22 and 2026-12-23**, in seven steps: the port to KiCad 10, the clean-up for fabrication, corrections after an independent audit (section 3), corrections after a second audit (section 4), corrections after a review of the documents (section 5), corrections to the root sheet and the documents (section 6), and the removal of the last logos, which made the board Rev B (section 7).
 
-Not modified: the circuit, component values, footprints, placement and the stack-up. The routing of every connected net is unchanged apart from one via that was moved by 0.1 mm. The legend is unchanged apart from the marks (items 15, 25 and 26).
+Not modified: the circuit, component values, footprints, placement and the stack-up. The routing of every connected net is unchanged apart from one via that was moved by 0.1 mm. The legend is unchanged apart from the marks (items 15, 25, 26, 49 and 50).
 
 ## 1. Port to KiCad 10
 
@@ -41,7 +41,7 @@ Not modified: the circuit, component values, footprints, placement and the stack
 13. **Solder mask and paste settings restored.** Mask expansion 0.035 mm and paste clearance -0.015 mm, the values of the upstream production Gerbers. The upstream board file had both at 0.
 14. **Vias marked as filled and capped**, in the board setup and on each of the 1151 vias. KiCad 10 can record this treatment (IPC-4761 type VII); the upstream project stated it only in its fabrication notes. The Gerber and drill files are not affected.
 15. **Outline of the logo fills set to zero width.** 32 filled polygons, in the two logos on layer 1 and its solder mask and in the name logo on both legends, had an outline 0.01 mm wide. They were plotted as a fill plus 0.01 mm strokes, which a fabricator's check reads as tracks 0.01 mm wide. The shapes change by 0.005 mm.
-16. **Footprint attributes.** The nine logo footprints were excluded from the placement files (five of them were removed later, item 25). The eight of them that have no symbol were also marked "not in schematic" and excluded from the BOM. The LEDs D1 to D7, the oscillator X1 and U18 are marked surface-mount. The unfitted parts are marked "do not populate". Fiducials and test points are excluded from the BOM, and the headers J6 and J7, which are not in the BOM, from the placement files.
+16. **Footprint attributes.** The nine logo footprints were excluded from the placement files (all of them were removed later, items 25 and 49). The eight of them that have no symbol were also marked "not in schematic" and excluded from the BOM. The LEDs D1 to D7, the oscillator X1 and U18 are marked surface-mount. The unfitted parts are marked "do not populate". Fiducials and test points are excluded from the BOM, and the headers J6 and J7, which are not in the BOM, from the placement files.
 17. **Footprint fields.** The Datasheet field of 14 footprints and the part number of 4 footprints were synchronised with the schematic.
 
 ### Schematic
@@ -79,7 +79,7 @@ The circuit, the routing, the holes, the outline, the paste, the BOM and the pla
     | "GsD" | footprint `gsd_logo_small` (LOGO1) | layer 1 copper and top solder mask | (184.1, 89.6) |
     | "2021-01-10" | text | layer 1 copper | (119.75, 82.85) |
 
-    None of them had a symbol in the schematic. The open-hardware gear (LOGO2, layer 1, at (147.75, 119.5)) and the three SYZYGY logos (top legend, at (118, 101), (137.5, 91.525) and (140.275, 119.85)) were kept.
+    None of them had a symbol in the schematic. The open-hardware gear (LOGO2) and the three SYZYGY logos were kept in this step. Item 49 removes them.
 26. **Marks of this board added** to both legends, 1.0 mm high or more with lines of 0.15 mm or more: "GX-85", "Rev A", "2026-12-22" and "Derived from ButterStick r1.0a by Greg Davill, CERN OHL v1.2". Nothing was added in copper.
 27. **Zones refilled.** The refill changed nothing: all 52 zones and the rule area are identical to the previous ones, because layer 1 has no plane where the logo and the date were.
 28. **Title blocks** of the board and of the 16 schematic files: revision A instead of r1.0a, date 2026-12-22 instead of 2021-01-10, and a new modification notice in comment 4. Comment 3, which names the original, its author and its licence, and all other fields are unchanged.
@@ -121,7 +121,7 @@ The figures of the capability table were compared again with the fabricator's pa
 44. **`docs/` added:** the schematic as a PDF and pictures of both sides.
 45. **`README.md`.** Status and advice for the order at the top, the crystal Y1, the origin of the sheet file names, and the name of the person who made the modifications.
 
-## 6. Last corrections, 2026-12-22
+## 6. Corrections to the root sheet and the documents, 2026-12-22
 
 The board stays **Rev A** and the data issue stays 5: every file in `fab/fabrication`, `fab/assembly` and both archives is the one of section 5.
 
@@ -129,16 +129,35 @@ The board stays **Rev A** and the data issue stays 5: every file in `fab/fabrica
 47. **`docs/gx85-schematic.pdf`** plotted again, with the date of the plot and without the pop-up scripts.
 48. **`README.md` and `fab/README.md`.** The status says that the board misses twelve published limits, some of them at many places, instead of "twelve places". The text below the capability table says that the row for pad holes is counted in a stricter reading.
 
+## 7. Rev B: logos removed, 2026-12-23
+
+By Kazmir Fahrier. The board is now **GX-85 Rev B, 2026-12-23**, data issue 6. **Rev B is electrically identical to Rev A.** All nets, parts, pads, tracks, vias, zones, holes, the outline, the paste, the BOM and the placement are unchanged.
+
+49. **Four logos removed.** Positions are in mm on the KiCad sheet.
+
+    | Logo | Object | Layer | Position |
+    |---|---|---|---|
+    | Open-hardware gear | footprint `oshw_small` (LOGO2) | layer 1 copper and top solder mask | (147.75, 119.5) |
+    | SYZYGY, at J3 | footprint `syzygy_logo` | top legend | (118, 101) |
+    | SYZYGY, at J4 | footprint `syzygy_logo` | top legend | (137.5, 91.525) |
+    | SYZYGY, at J5 | footprint `syzygy_logo` | top legend | (140.275, 119.85) |
+
+    The symbol of the gear, LOGO2, was removed from the root sheet. It had no pins. The names of the ports ("PORT A", "PORT B", "PORTC TXR4") are unchanged.
+50. **Marking.** Both legends print "Rev B" and "2026-12-23" instead of "Rev A" and "2026-12-22". The title blocks of the board and of the 16 schematic files have revision B, the date 2026-12-23 and a notice of modification with both dates.
+51. **Copper.** The only change is on layer 1: the gear, one piece of 2.65 mm2 without a net, is gone. A refill of the zones changed nothing, because layer 1 has no plane there.
+52. **Fabrication and assembly data, issue 6,** generated again from the new board. Of the 23 Gerber, drill, netlist, job, BOM and placement files, 19 differ from issue 5 only in date and revision lines. The four others differ at the places above and nowhere else: layer 1 copper, the top solder mask and the two legends.
+53. **Documents, drawings and `docs/`** follow the new revision. The number of components is 341, because LOGO2 was counted before, and the warnings of ERC and DRC for the removed logos are gone.
+
 ## How the changes were checked
 
 All checks were run with KiCad 10.0.6.
 
-- The netlist exported from this project has the same 342 components, 349 nets and 1532 pin connections as the netlist exported from the unmodified upstream files, with the same references, values, footprints, sheet paths, net names and net members.
-- ERC reports the same 321 findings, by type and count, for this project and for the unmodified upstream files.
+- The netlist exported from this project has the same 349 nets and 1532 pin connections as the netlist exported from the unmodified upstream files, and 341 of its 342 components (the logo symbol LOGO2, which has no pins, was removed), with the same references, values, footprints, sheet paths, net names and net members.
+- ERC reports 319 findings for this project and 321 for the unmodified upstream files. The two others are library warnings of the logo symbol LOGO2. The rest is the same by type and count.
 - DRC with the zones refilled reports 0 errors, 0 unconnected items and no schematic parity issue. A second refill leaves the board file unchanged.
 - When KiCad loads and saves each schematic file and the board again, the files come out byte for byte the same.
 - The nets rebuilt from the Gerber and drill files match the IPC-D-356 netlist, and the Gerber and drill files pass the checks a fabricator runs on incoming data.
-- For sections 3 to 6, all fabrication files were exported again and compared with the published ones, line by line and, where they differ, as images. The netlist is the same apart from the title-block fields.
+- For sections 3 to 7, all fabrication files were exported again and compared with the published ones, line by line and, where they differ, as images. The netlist is the same apart from the title-block fields.
 - The fabrication data was compared with the Gerber, drill, BOM and placement files of the upstream r1.0a production run.
 
 `fab/README.md` gives the results of the checks on the fabrication data.

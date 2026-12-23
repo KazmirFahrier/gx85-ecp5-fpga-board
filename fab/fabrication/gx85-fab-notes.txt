@@ -1,8 +1,9 @@
 GX-85 FABRICATION NOTES
 =======================
 
-Board        GX-85 Rev A, 2026-12-22, derived from ButterStick r1.0a by Greg Davill
-Data issue   5, 2026-12-22
+Board        GX-85 Rev B, 2026-12-23, derived from ButterStick r1.0a by Greg Davill
+             Rev B is Rev A without four logos on the top side. Electrically identical.
+Data issue   6, 2026-12-23
 Project      https://github.com/KazmirFahrier/gx85-ecp5-fpga-board  (CERN OHL v1.2)
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -203,9 +204,7 @@ should be needed.
   - The legend is already clipped at the solder mask openings. You may clip it further.
   - Do not add teardrops. Do not add copper thieving inside the board outline.
   - Marking: the board name, revision, date and origin are in the legend, on both sides.
-    Leave them unchanged. Two kinds of third-party marks are on the board on purpose: the
-    open-hardware gear on layer 1, a logo in copper with an opening in the solder mask
-    that belongs to no net, and three SYZYGY logos in the top legend at J3, J4 and J5.
+    Leave them unchanged. There is no logo on the board, and no copper without a net.
   - Your date code, UL mark and logo may go on the bottom legend, clear of the pads, or
     be left out. Nothing may be added in copper.
   - There is no edge plating, castellated hole, gold finger, countersink, back-drilling

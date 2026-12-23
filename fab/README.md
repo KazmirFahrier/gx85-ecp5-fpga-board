@@ -1,6 +1,8 @@
 # GX-85 fabrication and assembly data
 
-GX-85 Rev A, data issue 5, generated on 2026-12-22 with KiCad 10.0.6 from `gx85.kicad_pcb` and `gx85.kicad_sch` in this repository.
+GX-85 Rev B, data issue 6, generated on 2026-12-23 with KiCad 10.0.6 from `gx85.kicad_pcb` and `gx85.kicad_sch` in this repository.
+
+Rev B is Rev A without the open-hardware gear and the three SYZYGY logos. The two are electrically identical.
 
 ## Ordering
 
@@ -57,13 +59,13 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 ## How the data was checked
 
-**1. Design rules.** KiCad 10.0.6 with the zones refilled: 0 errors, 0 unconnected items, no difference between board and schematic. A second refill leaves the board file unchanged. The 76 warnings, and the checks that are switched off, are listed in the [main README](../README.md).
+**1. Design rules.** KiCad 10.0.6 with the zones refilled: 0 errors, 0 unconnected items, no difference between board and schematic. A second refill leaves the board file unchanged. The 75 warnings, and the checks that are switched off, are listed in the [main README](../README.md).
 
 **2. The Gerber files carry the netlist.** The nets were rebuilt from the eight copper Gerber files and the plated drill file alone, with a Gerber reader that is independent of KiCad, and compared with the IPC-D-356 netlist: 2764 test points on 349 nets.
 
 - No net is split. Every plated hole has copper on all eight layers.
 - No two nets are joined, apart from the four joints the schematic intends: the solder jumpers JP1 to JP3, closed in copper, and the net tie NT1.
-- Copper that belongs to no net: the open-hardware gear on layer 1, one piece of 2.65 mm2.
+- There is no copper that belongs to no net.
 
 **3. Checks a fabricator runs on incoming data**, made on the Gerber and drill files at 0.01 mm per pixel. The design value follows in brackets where the method resolves less than the design.
 
@@ -82,7 +84,7 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 **4. Plot variants.** The same board plotted without aperture macros gives the same image on all 15 layers. Plotted with X2 attributes it gives the same drawing commands, line for line.
 
-**5. Against the data the original boards were built from**, the Gerber, drill, BOM and placement files of the upstream r1.0a production run (`ButterStick_gerbers_2021-01-10_22-45-55.zip`). The Gerber layers were compared as images at 40 pixels per mm. The comparison was made with data issue 2. The later issues differ from issue 2 only by the marks (points 9 and 10 below).
+**5. Against the data the original boards were built from**, the Gerber, drill, BOM and placement files of the upstream r1.0a production run (`ButterStick_gerbers_2021-01-10_22-45-55.zip`). The Gerber layers were compared as images at 40 pixels per mm. The comparison was made with data issue 2. The later issues differ from issue 2 only by the marks (points 8 to 10 below).
 
 | Data | Result |
 |---|---|
@@ -143,8 +145,8 @@ Twelve rows have a figure in bold: the board misses **twelve published figures a
 5. **The 1.35 V plane on layer 4 has a clearance of 0.10 mm instead of 0.09 mm**, so that all plane copper is 0.20 mm or more from the via holes.
 6. **A copper neck 0.013 mm wide on layer 5 was removed.** The production data has the same neck.
 7. **The planes were refilled by KiCad 10.** Nine small spots on layers 4 and 5 differ in shape, 0.25 mm2 in total. No connection was added or removed.
-8. **The filled logos are plotted without an outline stroke.** In the production data each fill also had a 0.01 mm outline.
-9. **The upstream marks were removed**: the name logo, the revision and the butter drawing from both legends, the "GsD" logo from layer 1 and the top solder mask, and the date from layer 1. Nothing took their place: layer 1 has no plane there.
+8. **The upstream marks were removed**: the name logo, the revision and the butter drawing from both legends, the "GsD" logo from layer 1 and the top solder mask, and the date from layer 1. Nothing took their place: layer 1 has no plane there.
+9. **The open-hardware gear was removed** from layer 1 and the top solder mask, **and the three SYZYGY logos** from the top legend. Layer 1 has no plane there.
 10. **The marks of this board were added** to both legends: name, revision, date and origin.
 
 The files differ in form as well: this data uses the board corner as origin and G85 slots. The production files used the sheet coordinates and routed slots, mirrored the X of bottom-side parts in the placement file, and listed the logos, the unfitted resistors and the two headers there.
